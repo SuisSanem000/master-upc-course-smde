@@ -24,5 +24,5 @@
 
 ## Execution Notes
 
-- Paths containing spaces (such as `My Drive (simin221992@gmail.com)` and `uni projects`) must always be quoted in shell commands.
-- Required R packages noted in [homework-technical-rules.md](homework-technical-rules.md): `car`, `lmtest`, `agricolae`.
+- Always quote paths containing spaces (such as `My Drive (simin221992@gmail.com)` and `uni projects`) in shell commands.
+- Required R packages noted for Assignment 1 in [homework-technical-rules.md](../projects/homework-1-q1-q3/work/doc/legacy-ai-assistant/homework-technical-rules.md): `car`, `lmtest`, `agricolae`.

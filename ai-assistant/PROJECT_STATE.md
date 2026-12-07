@@ -1,0 +1,41 @@
+## Table of Contents
+
+- [Course Overview and Grading](#course-overview-and-grading)
+- [Projects Status Summary](#projects-status-summary)
+- [Read-Only Resources Summary](#read-only-resources-summary)
+- [Readiness Notes](#readiness-notes)
+
+# SMDE Global Project State
+
+## Course Overview and Grading
+
+- **Course**: Statistical Modelling & Design of Experiments (SMDE - MIRI, Fall 2026) at FIB - UPC.
+- **Grading Breakdown**: 80% Practical Assignments + 20% Final Exam (no midterm exam).
+  - **40% Statistics Practicals** (Prof. Nihan Acar-Denizli): Questions 1–4.
+  - **40% Discrete Simulation Practicals** (Prof. Pau Fonseca Casas): aGPSS practicals.
+  - **20% Final Exam**: FIB January 2027 exam period.
+- **Reference**: [SMDE course grading overview.md](SMDE%20course%20grading%20overview.md).
+
+## Projects Status Summary
+
+| Project / Milestone | Folder | Deadline | Status | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| Homework Assignment 1 (Q1–Q3) | [projects/homework-1-q1-q3/](../projects/homework-1-q1-q3/README.md) | Nov 19, 2026 | Completed / Archived | Simin handled `report/sections/q2.tex`. Nov 18 verification reported 0 LaTeX errors and an 11-page main body. Legacy guides moved from root `doc/`. |
+| Assignment 1 — Question 4 (PCA Report) | Not created yet | Dec 2026 (exact day TBD) | Upcoming | Ready to create `projects/homework-1-q4-pca/` when prompt and data are provided. |
+| Simulation Practicals (aGPSS) | Not created yet | Check Racó Practicals | Upcoming / In progress | Session 10 practical materials and aGPSS installers are in `resources/course materials/10-19102026First practical/`. |
+| Design of Experiments (DOE) | Reference only | TBD | Reference added | Slides `SMDE_-_(US)_Design_of_experiments_v1.pdf` exist in `resources/course materials/24-19112026Session DOE/`. |
+| Final Exam (20%) | Not created yet | Jan 2027 | Upcoming | Covers Statistics and Discrete Simulation theory. |
+
+## Read-Only Resources Summary
+
+All original inputs remain untouched under `resources/`:
+
+- `resources/course materials/`: Sessions 1–25, including R labs, probability distributions, Chi-square, ANOVA, t-tests, Simple and Multiple Linear Regression, DOE, Question 1–3 prompts, `bodyPerformance.csv`, and Session 10 aGPSS practical files.
+- `resources/homework assignments/homework1-deliver 19th of november/`: Original Assignment 1 prompts, teammate `SMDE-Labs` repository backup, WhatsApp chat summaries, and Simin's Q2 revision notes.
+- `resources/apps/`: Local R and RStudio installers (git-ignored).
+
+## Readiness Notes
+
+- The root workspace strictly matches the standard layout (`ai-assistant/`, `projects/`, `resources/`, `README.md`).
+- Global rules, environment paths, and historical logs (`2026-12-06` and `2026-12-07`) are stored inside `ai-assistant/`.
+- Ready to create a dedicated `projects/<project-name>/` workspace as soon as the user assigns the next task.
