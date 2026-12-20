@@ -10,8 +10,8 @@
 ## Current Status Summary
 
 - **Date**: December 20, 2026
-- **Active Phase**: SMDE Final Exam Study Guides v1 built in `projects/final-exam-project/` (21 pages, identical page numbering on Kindle A5 and Mac A4).
-- **Details**: Copied 13 in-scope slide decks to `slides/` and 4 official exercise sheets to `past-tests/`. Both PDFs verified with 0 text diffs per page, 38 clickable TOC links, zero code, and clean visual layout. `resources/` and `projects/homework-1-q1-q3/` remain untouched.
+- **Active Phase**: SMDE Final Exam Study Guides v1 built in `projects/2-final-exam-preparation/` (22 pages, identical page numbering on Kindle A5 and Mac A4).
+- **Details**: Copied 13 in-scope slide decks to `slides/` and 4 official exercise sheets to `past-tests/`. Both PDFs verified with 0 text diffs per page, 38 clickable TOC links, zero code, and clean visual layout. `resources/` and `projects/1-homework/` remain untouched.
 
 ## Course Milestones
 
