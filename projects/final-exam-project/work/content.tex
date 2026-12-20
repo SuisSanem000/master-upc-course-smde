@@ -83,6 +83,7 @@ A \textbf{sample space} $S$ is the list of all possible outcomes. An \textbf{eve
   \item \textbf{Independence:} $A$ does not affect $B$, so $P(A \cap B) = P(A)P(B)$ and $P(A \mid B) = P(A)$.
   \item \textbf{Bayes' rule:} $P(A \mid B) = \frac{P(B \mid A)P(A)}{P(B)}$.
   \item \textbf{Law of Large Numbers:} As sample size grows, the sample mean gets close to the true expected value.
+  \item \textbf{Descriptive summaries:} \textbf{Mean} is the arithmetic average, \textbf{median} is the middle value, and \textbf{mode} is the most repeated value. On a \textbf{boxplot}, check the median line (typical level), box height/IQR (spread and risk), and dots beyond whiskers (outliers).
 \end{itemize}
 
 \subsection{Discrete and Continuous Random Variables}
@@ -129,14 +130,14 @@ A hypothesis test checks whether sample data strongly disagrees with a default c
   \item \textbf{Type II error ($\beta$):} Failing to reject a false $H_0$ (missed effect).
 \end{itemize}
 
-\subsection{Comparing Groups: $t$-Test and $F$-Test}
+\subsection{Comparing Groups: \texorpdfstring{$t$}{t}-Test and \texorpdfstring{$F$}{F}-Test}
 Before comparing two group means with a two-sample $t$-test, check two assumptions:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Normality:} Both samples should look roughly normal (histogram, Q--Q plot, or Shapiro--Wilk test where $p \ge 0.05$ supports normality).
   \item \textbf{Homoscedasticity (equal variance):} Compare variances with an $F$-test. If variances are equal, use Student's $t$-test. If not, use Welch's $t$-test.
 \end{enumerate}
 
-\subsection{Chi-Square ($\chi^2$) Tests}
+\subsection{Chi-Square (\texorpdfstring{$\chi^2$}{Chi-Square}) Tests}
 Used for \textbf{categorical counts}, never raw averages. Always compare observed counts ($O$) with expected counts ($E$):
 \[\chi^2 = \sum \frac{(O - E)^2}{E}\]
 If $\chi^2_{\mathrm{obs}} > \chi^2_{\mathrm{df},\alpha}$ (or $p < \alpha$), reject $H_0$. \textbf{Condition:} Most expected counts should be $E \ge 5$; merge small categories if needed.
@@ -150,7 +151,7 @@ If $\chi^2_{\mathrm{obs}} > \chi^2_{\mathrm{df},\alpha}$ (or $p < \alpha$), reje
 % --------------------------------------------------------------------
 \section{Analysis of Variance (ANOVA)}
 
-\subsection{Why ANOVA Instead of Multiple $t$-Tests?}
+\subsection{Why ANOVA Instead of Multiple \texorpdfstring{$t$}{t}-Tests?}
 ANOVA compares the means of $k \ge 3$ groups at once. Running many pairwise $t$-tests inflates the overall Type~I error rate: with $m$ tests at $\alpha=0.05$, the family-wise error grows to $1 - (1-\alpha)^m$.
 
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
@@ -198,7 +199,7 @@ Simple linear regression models a straight-line link between predictor $X$ and r
 where $S_{xx} = \sum(x_i-\bar{x})^2$ and $S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y})$.
 
 \begin{itemize}[leftmargin=1.4em,itemsep=3pt]
-  \item \textbf{Correlation $r$:} Linear strength between two numeric variables, $-1 \le r \le 1$.
+  \item \textbf{Correlation $r$:} Linear strength between two \textbf{numerical} variables only (never categorical variables), $-1 \le r \le 1$. Values near $0$ mean no straight-line link, even if a curved link exists.
   \item \textbf{Slope test:} $H_0: \beta_1 = 0$ uses $t = \hat{\beta}_1 / SE(\hat{\beta}_1)$ with $\mathrm{df} = n - 2$, where $s = \sqrt{SSE/(n-2)}$ and $SE(\hat{\beta}_1) = s/\sqrt{S_{xx}}$.
   \item \textbf{$R^2$:} Fraction of variance in $Y$ explained by the model: $R^2 = 1 - SSE/SST$.
   \item \textbf{Multiple regression:} Adds more predictors ($Y = \beta_0 + \beta_1 X_1 + \dots + \beta_p X_p + \varepsilon$). Use \textbf{adjusted $R^2$} because regular $R^2$ always rises when you add variables. Check the overall $F$-test and individual coefficient $t$-tests. Watch for \textbf{multicollinearity} (predictors strongly correlated with each other).
@@ -354,7 +355,7 @@ An experiment changes controlled inputs (\textbf{factors}) at chosen values (\te
 
 The \textbf{\emph{ceteris paribus}} (one-factor-at-a-time) approach holds all other factors fixed while varying one. It is simple, but it \textbf{fails to detect interactions} between factors---meaning the effect of one factor changes depending on the level of another---and can miss the true optimum. \textbf{Two-factor ANOVA} tests factor~$A$, factor~$B$, and their interaction $A \times B$ together (replications are required to compute the error sum of squares).
 
-\subsection{$2^k$ Factorial Designs and Yates Notation}
+\subsection{\texorpdfstring{$2^k$}{2-k} Factorial Designs and Yates Notation}
 A $2^k$ design tests $k$ factors each at 2 levels: Low ($-$) and High ($+$). With $n$ replications, total runs are $n \cdot 2^k$. \textbf{Yates notation} labels each run by the lowercase letters of factors set to High (and $(1)$ when all are Low).
 
 For $k = 2$ factors ($A, B$), the sign table and effect formulas are:
@@ -437,7 +438,7 @@ G1 (Control): $\{75,77,79,81,83\}$; G2 (Mild): $\{80,82,84,86,88\}$; G3 (Jolt): 
   \item \textbf{Decision:} Since $F = 12.5 > 3.89$, \textbf{reject $H_0$}. Caffeine significantly affects test scores.
 \end{itemize}
 
-\subsection*{Q6. $t$-Test and ANOVA Workflow Interpretation (Iris Data)}
+\subsection*{Q6. \texorpdfstring{$t$}{t}-Test and ANOVA Workflow Interpretation (Iris Data)}
 \textbf{Question:} In the lab exercise comparing \emph{Sepal Width} across 3 iris species, what is the correct analytical workflow and how do you decide which test to trust (without writing code)?
 
 \textbf{Answer:}
@@ -525,7 +526,7 @@ Find the regression line, predict $Y$ for $X=15$, interpret $t_{0.975,4} = 2.776
   \item (c) Inverse Transform: $X = -\frac{1}{\lambda}\ln(1-U) = -\frac{1}{0.5}\ln(0.75) \approx \mathbf{0.5754}$. (Using the equivalent form $-\frac{1}{\lambda}\ln(U)$ gives $2.7726$.)
 \end{itemize}
 
-\subsection*{Q13. $2^2$ Factorial Design (DOE)}
+\subsection*{Q13. \texorpdfstring{$2^2$}{2x2} Factorial Design (DOE)}
 \textbf{Question:} An unreplicated ($n=1$) $2^2$ experiment measures yield with totals: $(1)=20$, $a=30$, $b=24$, $ab=44$. Compute main effects $A$, $B$, and interaction $AB$. Why is this better than \emph{ceteris paribus}?
 
 \textbf{Answer:} Here $n \cdot 2^{k-1} = 1 \cdot 2^1 = 2$. Using the $2^2$ sign table:

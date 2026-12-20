@@ -14,13 +14,13 @@
 - **Last cutoff date**: `2026-12-20`
 - **Target**: Agile ~70% exam score with equal weight (50% Statistics / 50% Simulation & DOE).
 - **Format**: Theory and output interpretation only (no R or aGPSS code). Includes a short grading overview and 5-day (10-hour) study plan at the front.
-- **Page parity**: Both PDFs have **21 pages** with **identical page numbering** (page *N* on Kindle matches page *N* on Mac).
+- **Page parity**: Both PDFs have **22 pages** with **identical page numbering** (page *N* on Kindle matches page *N* on Mac).
 - **Language**: Plain B2-level English with 7 parenthetical synonyms total (within the 10-word cap).
 
 ## Generated Deliverables
 
-- [SMDE_Final_Exam_Guide_Kindle.pdf](SMDE_Final_Exam_Guide_Kindle.pdf): A5 (`148mm × 210mm`), single-column, grayscale, 21 pages, 38 clickable TOC links.
-- [SMDE_Final_Exam_Guide_Mac.pdf](SMDE_Final_Exam_Guide_Mac.pdf): A4 desktop size, color palette, 21 pages, 38 clickable TOC links, identical text per page to Kindle.
+- [SMDE_Final_Exam_Guide_Kindle.pdf](SMDE_Final_Exam_Guide_Kindle.pdf): A5 (`148mm × 210mm`), single-column, grayscale, 22 pages, 38 clickable TOC links.
+- [SMDE_Final_Exam_Guide_Mac.pdf](SMDE_Final_Exam_Guide_Mac.pdf): A4 desktop size, color palette, 22 pages, 38 clickable TOC links, identical text per page to Kindle.
 - Source files stored under `work/` (`content.tex`, `kindle.tex`, `mac_a5.tex`, `scale_to_a4.py`).
 
 ## Covered Slides (13 PDFs)
@@ -59,6 +59,12 @@ Copied into `past-tests/`:
 - **Duplicates resolved**: Folders `16`–`19` were MD5 duplicates of `20`–`23` (`08-11-2026`); only the latest versions were used.
 
 ## Update Log
+
+### 2026-12-20 (Second-Pass Audit & Polish)
+
+- Eliminated all 14 LaTeX / `hyperref` warnings (`\documentclass[10pt]{article}` in `kindle.tex` and `mac_a5.tex`, and `\texorpdfstring` in math headings inside `content.tex`).
+- Added concise high-yield class-notes rules from `SMDE notes.docx`: descriptive summaries (mean, median, mode), boxplot reading (median, IQR spread, outliers), and numeric-only linear correlation.
+- Verified 22 pages on both PDFs, 0 page-by-page text diffs, 0 LaTeX warnings/overfulls, 0 non-grayscale RGB operators on Kindle, 38/38 matching clickable TOC links, 0 external links, 0 slide citations, and 0 code blocks.
 
 ### 2026-12-20 (Audit & Refinement)
 
