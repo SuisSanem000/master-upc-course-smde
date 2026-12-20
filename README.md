@@ -8,6 +8,7 @@
 
 ## Latest Updates
 
+- **2026-12-20**: Saved a hand-off summary in `ai-assistant/logs/2026-12-20/1.md`, updated `LATEST_CHECKPOINT.md` and `PROJECT_STATE.md` to reflect the new PCA lecture, lab, and Question 4 assignment materials (commit `7594874`), and committed locally.
 - **2026-12-07**: Reorganized workspace root to match the standard layout (`ai-assistant/`, `projects/`, `resources/`, `README.md`), audited all files read-only, moved legacy `doc/` and `logs/` into their proper folders, and synced global state in `ai-assistant/`.
 
 ## Workspace Overview
@@ -23,6 +24,11 @@ This workspace organizes coursework, documentation, and project deliverables for
 - `resources/`: **Read-only** original course materials, datasets, assignment prompts, and historical backups.
 
 ## Activity Log
+
+### 2026-12-20
+
+- Saved hand-off summary in `ai-assistant/logs/2026-12-20/1.md`.
+- Updated `ai-assistant/LATEST_CHECKPOINT.md` and `ai-assistant/PROJECT_STATE.md` to note the PCA course materials, `Lab_PCA.R`, Question 4 prompt, and Dec 17 last session note added in commit `7594874`.
 
 ### 2026-12-07
 
