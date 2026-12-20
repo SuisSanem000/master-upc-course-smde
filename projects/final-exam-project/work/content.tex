@@ -88,9 +88,9 @@ A \textbf{sample space} $S$ is the list of all possible outcomes. An \textbf{eve
 \subsection{Discrete and Continuous Random Variables}
 A \textbf{random variable} assigns a number to each outcome.
 \begin{itemize}[leftmargin=1.4em,itemsep=3pt]
-  \item \textbf{Discrete (PMF):} $p(x) = P(X = x)$ with $p(x) \ge 0$ and $\sum p(x) = 1$.
-  \item \textbf{Continuous (PDF):} $f(x) \ge 0$ and $\int_{-\infty}^{\infty} f(x)\,dx = 1$. For any single point, $P(X = x) = 0$.
-  \item \textbf{CDF:} $F(x) = P(X \le x)$ is non-decreasing from $0$ to $1$.
+  \item \textbf{Discrete (PMF):} For countable values (like $0,1,2$ accidents), the probability mass function gives exact probabilities: $p(x) = P(X = x)$ with $p(x) \ge 0$ and $\sum p(x) = 1$.
+  \item \textbf{Continuous (PDF):} For measured values (like time or height), the probability density function gives area under a curve: $f(x) \ge 0$ and $\int_{-\infty}^{\infty} f(x)\,dx = 1$. Probability applies to intervals, so for any single exact point, $P(X = x) = 0$.
+  \item \textbf{CDF:} The cumulative distribution function $F(x) = P(X \le x)$ accumulates probability from $0$ up to $1$ as $x$ increases.
   \item \textbf{Mean and variance:} $E(aX + b) = aE(X) + b$, $E(X+Y) = E(X) + E(Y)$, and $\mathrm{Var}(aX+b) = a^2\mathrm{Var}(X)$. Standard deviation is $\sigma = \sqrt{\mathrm{Var}(X)}$.
 \end{itemize}
 
@@ -142,9 +142,9 @@ Used for \textbf{categorical counts}, never raw averages. Always compare observe
 If $\chi^2_{\mathrm{obs}} > \chi^2_{\mathrm{df},\alpha}$ (or $p < \alpha$), reject $H_0$. \textbf{Condition:} Most expected counts should be $E \ge 5$; merge small categories if needed.
 
 \begin{itemize}[leftmargin=1.4em,itemsep=3pt]
-  \item \textbf{Goodness-of-fit:} Does one variable follow a target distribution (like a fair die or Normal)? $\mathrm{df} = k - 1 - m$, where $k$ is bins and $m$ is estimated parameters.
+  \item \textbf{Goodness-of-fit:} Does one variable follow a target distribution (like a fair die or Normal)? Degrees of freedom (df, the number of independent values free to vary) is $\mathrm{df} = k - 1 - m$, where $k$ is bins and $m$ is estimated parameters.
   \item \textbf{Homogeneity:} Do several groups share the same category proportions?
-  \item \textbf{Independence:} Are two categorical variables related in a contingency table ($r$ rows, $c$ columns)? Expected count is $E_{ij} = \frac{(\text{row } i\text{ total})(\text{col } j\text{ total})}{N}$, and $\mathrm{df} = (r-1)(c-1)$.
+  \item \textbf{Independence:} Are two categorical variables related in a contingency table (a grid of counts with $r$ rows and $c$ columns)? Expected count is $E_{ij} = \frac{(\text{row } i\text{ total})(\text{col } j\text{ total})}{N}$, and $\mathrm{df} = (r-1)(c-1)$.
 \end{itemize}
 
 % --------------------------------------------------------------------
@@ -193,7 +193,7 @@ If ANOVA rejects $H_0$, it only says \emph{some} mean differs. Use a \textbf{pos
 \subsection{Simple and Multiple Linear Regression}
 Simple linear regression models a straight-line link between predictor $X$ and response $Y$:
 \[Y = \beta_0 + \beta_1 X + \varepsilon\]
-\textbf{Ordinary Least Squares (OLS)} picks $\hat{\beta}_0, \hat{\beta}_1$ to minimize the sum of squared residuals $SSE = \sum (y_i - \hat{y}_i)^2$:
+\textbf{Ordinary Least Squares (OLS)} picks $\hat{\beta}_0, \hat{\beta}_1$ to minimize the sum of squared residuals, where each residual $e_i = y_i - \hat{y}_i$ is the gap between an observed value and the model's prediction ($SSE = \sum e_i^2$):
 \[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}}, \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}\]
 where $S_{xx} = \sum(x_i-\bar{x})^2$ and $S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y})$.
 
@@ -210,7 +210,7 @@ Always check residuals $e_i = y_i - \hat{y}_i$:
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
   \item \textbf{Normality:} Shapiro--Wilk test ($p \ge 0.05$ is good) and Q--Q plot. If skewed, a \textbf{Box--Cox transformation} can stabilize it.
   \item \textbf{Constant variance:} Breusch--Pagan test ($p \ge 0.05$ is good) and residuals-vs-fitted plot (look for random cloud, no funnel).
-  \item \textbf{Independence:} Durbin--Watson test ($p \ge 0.05$ and value near $2$ means no autocorrelation).
+  \item \textbf{Independence:} Durbin--Watson test ($p \ge 0.05$ and value near $2$ means no autocorrelation, so one residual does not predict the next).
 \end{itemize}
 
 \subsection{Principal Component Analysis (PCA)}
@@ -218,7 +218,7 @@ PCA reduces many correlated numeric variables into fewer \textbf{orthogonal (unc
 
 \begin{itemize}[leftmargin=1.4em,itemsep=3pt]
   \item \textbf{Scaling:} Always standardize variables (use the \textbf{correlation matrix}) when variables have different units or scales. Use the covariance matrix only when units match and variances are comparable.
-  \item \textbf{Eigenvalues and eigenvectors:} Eigenvectors give the direction of each PC (the \textbf{loadings}). Eigenvalues $\lambda_i$ equal the variance captured by PC$_i$. Total variance explained by PC$_i$ is $\lambda_i / \sum \lambda_j$.
+  \item \textbf{Eigenvalues and eigenvectors:} Eigenvectors give the direction and weights of each PC (the \textbf{loadings}, showing how much each original variable contributes). Multiplying data by these weights gives each observation's \textbf{scores}. Eigenvalues $\lambda_i$ equal the variance captured by PC$_i$. Total variance explained by PC$_i$ is $\lambda_i / \sum \lambda_j$.
   \item \textbf{Choosing how many PCs to keep:}
     \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
       \item \textbf{Cumulative variance:} Keep enough PCs to explain roughly 70\%--90\% of total variance.
@@ -239,7 +239,7 @@ A model represents a real system so we can analyze or test decisions safely. Acc
   \item \textbf{Reduction:} It keeps only relevant features and drops unnecessary details.
   \item \textbf{Pragmatism:} It serves a specific user, purpose, and time frame.
 \end{enumerate}
-A \textbf{Digital Twin} is a live virtual copy of a physical system that stays synchronized with real data (IT/OT convergence). If the real system changes, the model updates with it.
+A \textbf{Digital Twin} is a live virtual copy of a physical system that stays updated with real sensor and operational data. If the real system changes, the model updates with it.
 
 \subsection{Verification, Validation and Accreditation (VV\&A)}
 \begin{itemize}[leftmargin=1.4em,itemsep=3pt]
@@ -252,7 +252,7 @@ A \textbf{Digital Twin} is a live virtual copy of a physical system that stays s
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
   \item \textbf{Rationalism:} Validity follows logically from clear, accepted premises and assumptions.
   \item \textbf{Empiricism:} Every assumption and model step must be verified against observed real-world data.
-  \item \textbf{Positive economics (instrumentalism):} Assumptions do not matter; the model is valid if it accurately predicts outcomes.
+  \item \textbf{Positive economics:} Assumptions do not matter; the model is valid if it accurately predicts outcomes.
 \end{itemize}
 
 \subsection{VV\&A Errors, Levels and Techniques}
@@ -260,6 +260,8 @@ A \textbf{Digital Twin} is a live virtual copy of a physical system that stays s
   \item \textbf{Model builder's risk (Type I):} Rejecting a valid model.
   \item \textbf{Model user's risk (Type II):} Accepting an invalid model (often the most costly).
   \item \textbf{Type III error:} Solving the \emph{wrong problem} entirely.
+  \item \textbf{Type IV error:} Misinterpreting a correctly rejected hypothesis.
+  \item \textbf{Naylor \& Finger's 3-step validation:} (1) Build a model that looks reasonable to users and experts; (2) validate structural and data assumptions; (3) compare model input--output changes against real-system behavior.
   \item \textbf{Validation levels:} \emph{Data validity} (good input data), \emph{Conceptual validity} (correct assumptions and diagrams), \emph{Operational validity} (outputs match reality, using \textbf{calibration} or a \textbf{Turing test} where experts compare real vs.\ simulated outputs), \emph{Experimentation validity}, and \emph{Solution validity}.
   \item \textbf{Techniques:} \emph{Static} (code walkthroughs, desk checking without running) vs.\ \emph{Dynamic} (running tests and inspecting a \textbf{trace} of step-by-step events). \emph{Informal} (expert reviews) vs.\ \emph{Formal} (mathematical proofs).
 \end{itemize}
@@ -321,6 +323,7 @@ Here $Z_0$ is the seed, $a$ is the multiplier, $c$ is the increment, and $m$ is 
   \item $a - 1$ is divisible by every prime factor of $m$.
   \item $a - 1$ is divisible by $4$ if $m$ is divisible by $4$.
 \end{enumerate}
+\textbf{Practical shortcut:} Choose $m = 2^b$, $a = 4k + 1$, and $c$ odd (positive integers $a, c, k$) to guarantee full period $m$.
 
 \textbf{Testing RNG quality:} Good generators need long period, fast speed, uniformity, and independence. Test them with \textbf{empirical tests} (Chi-square goodness-of-fit, Kolmogorov--Smirnov, runs/gap tests for independence) and \textbf{theoretical tests} (the \textbf{spectral test} for lattice structure). \textbf{Benford's Law} states that in many real-life datasets, leading digit $d$ appears with probability $P(d) = \log_{10}(1 + 1/d)$ (digit $1$ appears $\approx 30.1\%$ of the time).
 
@@ -349,7 +352,7 @@ An experiment changes controlled inputs (\textbf{factors}) at chosen values (\te
   \item \textbf{Blocking:} Group similar experimental units together to remove known nuisance variation.
 \end{itemize}
 
-The \textbf{\emph{ceteris paribus}} (one-factor-at-a-time) approach holds all other factors fixed while varying one. It is simple, but it \textbf{fails to detect interactions} between factors and can miss the true optimum. \textbf{Two-factor ANOVA} tests factor~$A$, factor~$B$, and their interaction $A \times B$ together (replications are required to compute the error sum of squares).
+The \textbf{\emph{ceteris paribus}} (one-factor-at-a-time) approach holds all other factors fixed while varying one. It is simple, but it \textbf{fails to detect interactions} between factors---meaning the effect of one factor changes depending on the level of another---and can miss the true optimum. \textbf{Two-factor ANOVA} tests factor~$A$, factor~$B$, and their interaction $A \times B$ together (replications are required to compute the error sum of squares).
 
 \subsection{$2^k$ Factorial Designs and Yates Notation}
 A $2^k$ design tests $k$ factors each at 2 levels: Low ($-$) and High ($+$). With $n$ replications, total runs are $n \cdot 2^k$. \textbf{Yates notation} labels each run by the lowercase letters of factors set to High (and $(1)$ when all are Low).
@@ -368,7 +371,7 @@ $ab$ & $+$ & $+$ & $+$ & $Y_{ab}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Multiply each column's signs by the response totals to get the \textbf{contrast}, then divide by $n \cdot 2^{k-1}$ to get the \textbf{effect}:
+Multiply each column's signs by the response totals to get the \textbf{contrast} (note that each $AB$ sign is the product of the $A$ and $B$ signs), then divide by $n \cdot 2^{k-1}$ to get the \textbf{effect}:
 \[\text{Effect}(A) = \frac{Y_a + Y_{ab} - Y_{(1)} - Y_b}{n \cdot 2^{k-1}}\]
 For larger $k$, \textbf{Yates' algorithm} computes all contrasts quickly by repeated pair addition and subtraction.
 

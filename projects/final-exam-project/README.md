@@ -60,7 +60,14 @@ Copied into `past-tests/`:
 
 ## Update Log
 
-### 2026-12-20
+### 2026-12-20 (Audit & Refinement)
+
+- Fixed a critical PDF scaling bug in `work/scale_to_a4.py` where Mac TOC links copied named destinations without resolving them; all 38 clickable TOC links in both PDFs now resolve to the exact same page destinations.
+- Refined `work/content.tex` for self-contained B2-level readability (PMF/PDF/CDF, degrees of freedom, contingency table, OLS residual, autocorrelation, PCA loadings vs. scores, Digital Twin plain wording, DOE interaction meaning, and `AB` sign rule).
+- Added slide-aligned concepts: VV&A Type IV error, Naylor & Finger's 3-step validation approach, and the Hull–Dobell parameter shortcut. Removed `(instrumentalism)` to stay clean with 7 parenthetical synonyms total.
+- Verified 21 pages on both PDFs, 0 page-by-page text diffs, 38/38 matching TOC destinations, 0 external links, 0 slide citations, and 0 code blocks.
+
+### 2026-12-20 (Initial Build)
 
 - Initial build of both 21-page study guides (`SMDE_Final_Exam_Guide_Kindle.pdf` and `SMDE_Final_Exam_Guide_Mac.pdf`) with identical page numbering, clickable TOC, grading overview, 5-day study plan, 8 core theory modules, and 13 solved Q&A items (zero code).
 - Copied 13 in-scope slide decks to `slides/` and 4 official exercise sheets to `past-tests/`.
