@@ -10,8 +10,8 @@
 ## Current Status Summary
 
 - **Date**: December 20, 2026
-- **Active Phase**: SMDE Final Exam Study Guides v1 built in `projects/2-final-exam-preparation/` (22 pages, identical page numbering on Kindle A5 and Mac A4).
-- **Details**: Copied 13 in-scope slide decks to `slides/` and 4 official exercise sheets to `past-tests/`. Both PDFs verified with 0 text diffs per page, 38 clickable TOC links, zero code, and clean visual layout. `resources/` and `projects/1-homework/` remain untouched.
+- **Active Phase**: SMDE Final Exam PDFs ready in `projects/2-final-exam-preparation/` (`SMDE - kindle.pdf` / `SMDE - pc.pdf`, 22p each; `SMDE - original - kindle.pdf` / `SMDE - original.pdf`, 26p each).
+- **Details**: Renamed summary guides to `SMDE - kindle.pdf` and `SMDE - pc.pdf`, and generated rewritten textbook-style original material PDFs covering only the in-scope chapters (0 text diffs per pair, 38 and 56 matching clickable TOC links). `resources/` and `projects/1-homework/` remain untouched.
 
 ## Course Milestones
 
@@ -30,5 +30,5 @@
 
 ## Next Actions
 
-1. Review `SMDE_Final_Exam_Guide_Kindle.pdf` or `SMDE_Final_Exam_Guide_Mac.pdf` using the 5-day study plan; add any past exams later for an incremental update.
+1. Study from `SMDE - kindle.pdf` / `SMDE - pc.pdf` (22p summary) alongside `SMDE - original - kindle.pdf` / `SMDE - original.pdf` (26p in-scope original material).
 2. Start Question 4 (PCA Report, due Jan 3, 2027) using `resources/course materials/28-14122026Q4 of the First Assignment/` and `Lab_PCA.R` under `projects/homework-1-q4-pca/`.

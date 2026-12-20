@@ -1,0 +1,561 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{1.6cm}
+\noindent{\color{accent}\rule{\textwidth}{2pt}}
+\vspace{0.6cm}
+
+{\Huge\bfseries\color{accent} SMDE\\[0.2cm] Original Slide Material\\(In-Scope Chapters)\par}
+\vspace{0.4cm}
+{\large Statistical Modelling and Design of Experiments\par}
+{\normalsize MIRI -- FIB, UPC (Fall 2026)\par}
+
+\vspace{0.8cm}
+\noindent{\color{rulegray}\rule{\textwidth}{0.8pt}}
+\vspace{0.6cm}
+
+\noindent\fcolorbox{accent}{accentbg}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\textbf{Scope:} Full synthesized original slide material for the topics covered in the SMDE Final Exam Study Guide only (low-yield omitted parts excluded).\\[4pt]
+\textbf{Balance:} Statistics (Sections 1--5) and Simulation \& DOE (Sections 6--9).\\[4pt]
+\textbf{Format:} Complete definitions, formulas, tables, worked slide examples, and conceptual workflows. No code blocks.\\[4pt]
+\textbf{Edition:} Identical content and page numbering on PC (A4) and Kindle (A5).%
+}}
+
+\vfill
+\noindent{\small\color{muted} Rewritten textbook edition from in-scope course slides $\cdot$ December 20, 2026}
+\end{titlepage}
+\setcounter{page}{2}
+
+\tableofcontents
+\clearpage
+
+\section*{Scope Note}
+\addcontentsline{toc}{section}{Scope Note}
+
+This document is a clean, self-contained rewritten version of the \textbf{original course slide material} covering \textbf{only} the chapters summarized in the SMDE Final Exam Study Guide. It preserves complete definitions, mathematical formulas, assumptions, diagnostic rules, tables, and worked slide examples so you can study deeply without flipping through hundreds of fragmented slide pages.
+
+\textbf{What is intentionally excluded} (matching the study guide scope):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item RStudio installation steps, R syntax exercises, and the index plot section.
+  \item Background academic journal papers.
+  \item MANOVA, Plackett--Burman, Taguchi, and response-surface optimization calculus.
+  \item Programming code listings (all lab and aGPSS topics are presented conceptually).
+\end{itemize}
+
+\clearpage
+
+% ====================================================================
+\part{Statistics Material (Prof.\ Nihan Acar-Denizli)}
+% ====================================================================
+
+\section{Introduction to Probability and Descriptive Statistics}
+
+\subsection{Descriptive Summaries and Exploratory Analysis}
+Before building statistical models, summarize data using both numbers and graphics:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Categorical (qualitative) variables:} Levels (categories) without arithmetic meaning. Summarize with frequency tables, bar charts, or pie charts.
+  \item \textbf{Numerical (quantitative) variables:} Discrete counts or continuous measurements. Summarize with:
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item \textbf{Mean} $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$ (sensitive to extreme values).
+      \item \textbf{Median:} Middle value after sorting (robust to outliers).
+      \item \textbf{Mode:} Most frequently repeated value.
+      \item \textbf{Sample variance and standard deviation:}
+        \[s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2, \qquad s = \sqrt{s^2}\]
+      \item \textbf{Quartiles and IQR:} $Q_1$ (25th percentile), $Q_2$ (median), $Q_3$ (75th percentile), $\mathrm{IQR} = Q_3 - Q_1$.
+    \end{itemize}
+  \item \textbf{Boxplot interpretation:} The center line shows the median, box height shows spread (IQR), whiskers extend to typical values, and isolated points show potential outliers. Higher median means better typical performance; wider spread indicates higher risk or inconsistency.
+  \item \textbf{Histogram and density curve:} Show distribution shape (symmetric, left-skewed, right-skewed, unimodal, or bimodal).
+\end{itemize}
+
+\subsection{Probability Foundations and Set Theory}
+Probability measures the likelihood of an event occurring in a random experiment.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Sample space ($S$):} Set of all possible outcomes of an experiment.
+  \item \textbf{Event ($A \subseteq S$):} Any subset of outcomes.
+  \item \textbf{Kolmogorov axioms:}
+    \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+      \item $0 \le P(A) \le 1$ for every event $A$.
+      \item $P(S) = 1$ (certainty) and $P(\emptyset) = 0$ (impossibility).
+      \item If $A_1, A_2, \dots$ are mutually exclusive (disjoint, $A_i \cap A_j = \emptyset$), then $P(\bigcup A_i) = \sum P(A_i)$.
+    \end{enumerate}
+  \item \textbf{Set operations and algebra of events:}
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item \textbf{Union ($A \cup B$):} $A$ OR $B$ occurs. General addition rule: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
+      \item \textbf{Intersection ($A \cap B$):} $A$ AND $B$ both occur (joint probability).
+      \item \textbf{Complement ($A^c$):} $A$ does not occur. $P(A^c) = 1 - P(A)$.
+      \item \textbf{Difference ($A \setminus B$):} $A$ occurs and $B$ does not ($A \cap B^c$).
+      \item \textbf{Symmetric difference ($A \triangle B$):} Exactly one of $A$ or $B$ occurs.
+      \item \textbf{De Morgan's laws:} $(A \cup B)^c = A^c \cap B^c$ and $(A \cap B)^c = A^c \cup B^c$.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Law of Large Numbers and Counting Rules}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Law of Large Numbers:} As the number of independent trials increases, the relative frequency of an event converges to its true probability.
+  \item \textbf{Permutations (order matters, without repetition):} $P(n,r) = \frac{n!}{(n-r)!}$.
+  \item \textbf{Combinations (order does not matter, without repetition):} $\binom{n}{r} = \frac{n!}{r!(n-r)!}$.
+  \item \textbf{Variations with repetition:} $n^r$.
+  \item \textbf{Combinations with repetition:} $\binom{n+r-1}{r}$.
+\end{itemize}
+
+\subsection{Conditional Probability, Independence and Bayes' Theorem}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Conditional probability:} Probability of $A$ given that $B$ has already occurred ($P(B) > 0$):
+    \[P(A \mid B) = \frac{P(A \cap B)}{P(B)}\]
+  \item \textbf{Multiplication rule:} $P(A \cap B) = P(A \mid B)P(B) = P(B \mid A)P(A)$.
+  \item \textbf{Statistical independence:} Events $A$ and $B$ are independent if knowing one occurred gives no information about the other:
+    \[P(A \cap B) = P(A)P(B) \iff P(A \mid B) = P(A)\]
+    Note that mutually exclusive events with positive probabilities are \emph{never} independent (if one occurs, the other has probability $0$).
+  \item \textbf{Law of Total Probability:} If $B_1, \dots, B_k$ partition $S$, then $P(A) = \sum_{i=1}^{k} P(A \mid B_i)P(B_i)$.
+  \item \textbf{Bayes' Theorem:} Updates the prior probability $P(B_i)$ to the posterior probability after observing evidence $A$:
+    \[P(B_i \mid A) = \frac{P(A \mid B_i)P(B_i)}{\sum_{j=1}^{k} P(A \mid B_j)P(B_j)}\]
+  \item \textbf{Worked idea (Birthday problem):} To find the probability that at least two people among $n$ share a birthday, use the complement:
+    \[1 - P(\text{all different}) = 1 - \frac{365}{365}\cdot\frac{364}{365}\cdots\frac{365-n+1}{365}\]
+    At $n = 23$, this exceeds $50\%$.
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Random Variables and Probability Distributions}
+
+\subsection{Discrete and Continuous Random Variables}
+A \textbf{random variable} $X$ maps each outcome of a random experiment to a real number.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Discrete random variable:} Takes countable values (e.g., number of defects or arrivals). Described by its \textbf{Probability Mass Function (PMF)}:
+    \[p(x) = P(X = x) \ge 0, \qquad \sum_{x} p(x) = 1\]
+  \item \textbf{Continuous random variable:} Takes values across a real interval (e.g., lifetime or temperature). Described by its \textbf{Probability Density Function (PDF)}:
+    \[f(x) \ge 0, \qquad \int_{-\infty}^{\infty} f(x)\,dx = 1, \qquad P(a \le X \le b) = \int_{a}^{b} f(x)\,dx\]
+    For any single exact point, $P(X = x) = 0$.
+  \item \textbf{Cumulative Distribution Function (CDF):} Defined for both discrete and continuous variables as $F(x) = P(X \le x)$. It is non-decreasing with $\lim_{x\to-\infty} F(x) = 0$ and $\lim_{x\to+\infty} F(x) = 1$. For continuous $X$, $f(x) = F'(x)$.
+\end{itemize}
+
+\subsection{Expected Value and Variance}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Expected value (mean):}
+    \[\mu = E(X) = \begin{cases} \sum_x x\,p(x) & \text{(discrete)} \\ \int_{-\infty}^{\infty} x\,f(x)\,dx & \text{(continuous)} \end{cases}\]
+  \item \textbf{Linearity properties:} $E(cX) = cE(X)$, $E(X + c) = E(X) + c$, and $E(X + Y) = E(X) + E(Y)$ (always, even if dependent).
+  \item \textbf{Variance and standard deviation:}
+    \[\sigma^2 = \mathrm{Var}(X) = E[(X - \mu)^2] = E(X^2) - [E(X)]^2, \qquad \sigma = \sqrt{\mathrm{Var}(X)}\]
+  \item \textbf{Variance rules:} $\mathrm{Var}(c) = 0$, $\mathrm{Var}(cX) = c^2\mathrm{Var}(X)$, $\mathrm{Var}(X + c) = \mathrm{Var}(X)$, and for \emph{independent} $X, Y$: $\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y)$.
+\end{itemize}
+
+\subsection{Important Discrete Distributions}
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Binomial$(n, p)$:} Number of successes in $n$ independent Bernoulli trials, each with success probability $p$:
+    \[P(X = k) = \binom{n}{k}p^k(1-p)^{n-k}, \quad k = 0,1,\dots,n\]
+    $E(X) = np$, $\mathrm{Var}(X) = np(1-p)$.
+  \item \textbf{Poisson$(\lambda)$:} Number of rare events occurring in a fixed time or space interval with average rate $\lambda > 0$:
+    \[P(X = k) = \frac{e^{-\lambda}\lambda^k}{k!}, \quad k = 0,1,2,\dots\]
+    $E(X) = \lambda$, $\mathrm{Var}(X) = \lambda$.
+  \item \textbf{Poisson approximation to Binomial:} When $n$ is large and $p$ is small (commonly $n \ge 20$ and $p \le 0.05$), Binomial$(n, p)$ is closely approximated by Poisson$(\lambda = np)$.
+\end{itemize}
+
+\subsection{Important Continuous Distributions}
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Uniform$(a, b)$:} All values in $[a, b]$ are equally likely:
+    \[f(x) = \frac{1}{b-a}, \quad F(x) = \frac{x-a}{b-a} \quad (a \le x \le b)\]
+    $E(X) = \frac{a+b}{2}$, $\mathrm{Var}(X) = \frac{(b-a)^2}{12}$.
+  \item \textbf{Exponential$(\lambda)$:} Time between consecutive events in a Poisson process with rate $\lambda > 0$:
+    \[f(x) = \lambda e^{-\lambda x}, \quad F(x) = 1 - e^{-\lambda x}, \quad P(X > x) = e^{-\lambda x} \quad (x \ge 0)\]
+    $E(X) = 1/\lambda$, $\mathrm{Var}(X) = 1/\lambda^2$. \textbf{Memoryless property:} $P(X > s + t \mid X > s) = P(X > t)$.
+  \item \textbf{Normal (Gaussian) $N(\mu, \sigma^2)$:} Symmetric bell-shaped curve centered at $\mu$ with spread $\sigma$:
+    \[f(x) = \frac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\]
+    \textbf{Empirical rule:} About $68\%$ lies in $\mu \pm \sigma$, $95\%$ in $\mu \pm 2\sigma$, and $99.7\%$ in $\mu \pm 3\sigma$. Standardize any Normal variable with $Z = (X - \mu)/\sigma \sim N(0, 1)$ to read probabilities from the standard normal CDF table.
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Chi-Square Tests}
+
+\subsection{Pearson Statistic and Core Logic}
+Chi-square ($\chi^2$) tests analyze \textbf{frequency counts} across categorical classes (either naturally discrete or created by dividing a continuous variable into $k$ bins). They compare \textbf{observed frequencies} ($O_i$) against \textbf{expected theoretical frequencies} ($E_i$):
+\[\chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}\]
+Large values of $\chi^2$ indicate strong disagreement between data and the null hypothesis $H_0$. Reject $H_0$ if $\chi^2_{\mathrm{obs}} > \chi^2_{\mathrm{df},\,\alpha}$ (or $p\text{-value} < \alpha$).
+
+\textbf{Validity condition:} Expected counts should generally satisfy $E_i \ge 5$ in every class. If a class has $E_i < 5$, merge adjacent classes before computing the statistic.
+
+\subsection{Three Types of Chi-Square Tests}
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Goodness-of-fit test:} Checks whether a sample comes from a hypothesized probability distribution (e.g., fair die or Normal). Degrees of freedom: $\mathrm{df} = k - 1 - m$, where $k$ is the number of classes and $m$ is the number of distribution parameters estimated from the data.
+  \item \textbf{Test of homogeneity:} Tests whether $P$ populations share the same probability distribution across $k$ categories inside a contingency table. Expected counts:
+    \[E_{i,j} = \frac{n_{i,\cdot}\, n_{\cdot,j}}{n}, \qquad \mathrm{df} = (k-1)(P-1)\]
+  \item \textbf{Test of independence:} Tests whether two categorical variables recorded on one population are statistically independent. Uses the exact same expected-count formula $E_{ij} = \frac{(\text{row } i\text{ total})(\text{col } j\text{ total})}{N}$ and $\mathrm{df} = (r-1)(c-1)$.
+\end{enumerate}
+
+\subsection{Worked Slide Example: Repair Service Priority}
+A repair service proposes target probabilities for 4 priority levels: Urgent ($10\%$), High ($20\%$), Medium ($30\%$), Low ($40\%$). Historical data has $n = 553$ repairs:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Category} & \textbf{Prob ($p_i$)} & \textbf{Expected ($E_i$)} & \textbf{Observed ($O_i$)} & \textbf{$(O_i-E_i)^2/E_i$} \\
+\midrule
+Urgent & $0.10$ & $55.3$ & $78$ & $9.318$ \\
+High & $0.20$ & $110.6$ & $107$ & $0.117$ \\
+Medium & $0.30$ & $165.9$ & $145$ & $2.633$ \\
+Low & $0.40$ & $221.2$ & $223$ & $0.015$ \\
+\midrule
+\textbf{Total} & $1.00$ & $553.0$ & $553$ & $\chi^2 = \mathbf{12.083}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+With $\mathrm{df} = 4 - 1 = 3$ and $\alpha = 0.05$, the critical value is $\chi^2_{3,0.05} = 7.815$. Since $12.083 > 7.815$, we \textbf{reject $H_0$}: the proposed priority distribution does not match historical reality.
+
+\subsection{Two-Sample \texorpdfstring{$t$}{t}-Test and Variance Checks (Lab Concept)}
+When comparing two continuous group means, follow this workflow:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Inspect summary statistics, histograms, density curves, and boxplots for both groups.
+  \item Test \textbf{normality} in each group (Shapiro--Wilk test: $p \ge 0.05$ supports normality).
+  \item Test \textbf{equal variances} (homoscedasticity) with an $F$-test ($p \ge 0.05$ supports equal variances).
+  \item Apply Student's two-sample $t$-test if variances are equal, or Welch's $t$-test if variances differ.
+\end{enumerate}
+
+% --------------------------------------------------------------------
+\section{Analysis of Variance (ANOVA)}
+
+\subsection{Rationale and Hypotheses}
+One-way ANOVA tests whether the population means of $k \ge 3$ groups differ using one categorical factor:
+\[H_0: \mu_1 = \mu_2 = \dots = \mu_k, \qquad H_1: \text{at least one } \mu_j \text{ differs}\]
+\textbf{Why not run multiple $t$-tests?} With $k$ groups there are $\binom{k}{2}$ pairs. Each test at $\alpha = 0.05$ carries a $5\%$ false-alarm risk; across $m$ independent tests, the family-wise Type~I error climbs to $1 - (1-\alpha)^m$. ANOVA keeps the overall Type~I error fixed at $\alpha$.
+
+\subsection{Partitioning Variance: SSB, SSE and SST}
+Let $N = \sum_{j=1}^k n_j$ be total observations, $\bar{x}_j$ the mean of group $j$, and $\bar{x}$ the grand mean. Total variability splits additively:
+\[SST = SSB + SSE\]
+\begin{align*}
+SSB &= \sum_{j=1}^{k} n_j(\bar{x}_j - \bar{x})^2 && \text{(between-group variation, } \mathrm{df}_B = k - 1\text{)}\\
+SSE &= \sum_{j=1}^{k}\sum_{i=1}^{n_j}(x_{ij} - \bar{x}_j)^2 && \text{(within-group error, } \mathrm{df}_W = N - k\text{)}\\
+SST &= \sum_{j=1}^{k}\sum_{i=1}^{n_j}(x_{ij} - \bar{x})^2 && \text{(total variation, } \mathrm{df}_T = N - 1\text{)}
+\end{align*}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Source} & \textbf{SS} & \textbf{df} & \textbf{Mean Square (MS)} & \textbf{$F$-statistic} \\
+\midrule
+Between groups & $SSB$ & $k - 1$ & $MSB = SSB/(k-1)$ & $F = MSB / MSE$ \\
+Within (error) & $SSE$ & $N - k$ & $MSE = SSE/(N-k)$ & \\
+\midrule
+Total & $SST$ & $N - 1$ & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Under $H_0$, $MSB$ and $MSE$ estimate the same population variance, so $F \approx 1$. When group means truly differ, $MSB$ grows much larger than $MSE$. Reject $H_0$ if $F > F_{\alpha}(k-1,\,N-k)$ (or $p < \alpha$).
+
+\subsection{Assumptions and Diagnostic Checks}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Independence:} Observations within and across groups are independent.
+  \item \textbf{Normality:} Data in each group (or model residuals) follow a Normal distribution (check with Q--Q plot and Shapiro--Wilk test).
+  \item \textbf{Homoscedasticity (equal variance):} All groups have the same population variance ($\sigma_1^2 = \dots = \sigma_k^2$). Check visually with boxplots and formally with Levene's or Bartlett's test.
+\end{enumerate}
+
+\subsection{Multiple Comparisons (Post-Hoc Tests)}
+Rejecting $H_0$ only shows that \emph{not all} group means are equal. Post-hoc tests pinpoint \emph{which specific pairs} differ while controlling the overall Type~I error:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Bonferroni correction:} Adjusts significance threshold to $\alpha' = \alpha / m$ for $m$ pairwise comparisons. Simple, safe, slightly conservative.
+  \item \textbf{Least Significant Difference (LSD):} Uses pooled $MSE$ for pairwise $t$-tests; higher power, but weaker protection against false positives when $k$ is large.
+  \item \textbf{Tukey's HSD (Honest Significant Difference):} Standard method for comparing all pairs with exact control of the family-wise error rate. Outputs adjusted $p$-values and confidence intervals for mean differences (pairs whose interval excludes $0$ differ significantly).
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Linear Regression and Principal Component Analysis}
+
+\subsection{Correlation and Simple Linear Regression}
+\textbf{Correlation ($r$)} measures the strength and direction of a \emph{linear} relationship between two \textbf{numerical} variables only (never categorical variables). Always $-1 \le r \le 1$: values near $+1$ or $-1$ show strong positive or negative linear trends; values near $0$ show no linear trend (though a curved pattern may still exist).
+
+Simple linear regression models a quantitative response $Y$ from predictor $X$:
+\[Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i, \qquad \varepsilon_i \stackrel{\text{i.i.d.}}{\sim} N(0, \sigma_\varepsilon^2)\]
+Larger error variance $\sigma_\varepsilon^2$ scatters points farther from the true line.
+
+\subsection{Ordinary Least Squares (OLS) Estimation}
+Define sums of squares:
+\[S_{xx} = \sum_{i=1}^{n}(x_i - \bar{x})^2, \quad S_{yy} = \sum_{i=1}^{n}(y_i - \bar{y})^2, \quad S_{xy} = \sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})\]
+OLS minimizes the sum of squared residuals $SSE = \sum_{i=1}^{n}(y_i - \hat{y}_i)^2$, yielding:
+\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}}, \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}\]
+Note that the fitted line always passes through $(\bar{x}, \bar{y})$.
+
+\subsection{Assessing Model Fit and Inference}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Standard error of the regression:} $s = \sqrt{SSE / (n - 2)}$ (typical prediction error size).
+  \item \textbf{Slope significance test ($H_0: \beta_1 = 0$):} Tests whether $X$ has a statistically significant linear effect on $Y$:
+    \[t = \frac{\hat{\beta}_1}{SE(\hat{\beta}_1)}, \qquad SE(\hat{\beta}_1) = \frac{s}{\sqrt{S_{xx}}}, \qquad \mathrm{df} = n - 2\]
+  \item \textbf{Slope confidence interval:} $\hat{\beta}_1 \pm t_{\alpha/2,\,n-2}\,SE(\hat{\beta}_1)$. If $0$ lies outside the interval, $\beta_1$ is significant.
+  \item \textbf{Coefficient of determination ($R^2$):} Proportion of total variation in $Y$ explained by the model:
+    \[R^2 = \frac{SSR}{SST} = 1 - \frac{SSE}{SST} \in [0, 1]\]
+  \item \textbf{Adjusted $R^2$ (essential for Multiple Regression):} Penalizes adding useless predictors because plain $R^2$ never decreases when variables are added:
+    \[R^2_{\text{adj}} = 1 - \frac{SSE/(n - p - 1)}{SST/(n - 1)}\]
+  \item \textbf{Multiple linear regression:} Extends the model to $p$ predictors ($Y = \beta_0 + \beta_1 X_1 + \dots + \beta_p X_p + \varepsilon$). Interpret the global $F$-test (at least one predictor matters), individual $t$-tests (holding other predictors fixed), and watch for \textbf{multicollinearity} (high correlation among predictors inflates standard errors).
+\end{itemize}
+
+\subsection{Confidence, Prediction and Tolerance Intervals}
+At a new predictor value $x_0$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Confidence interval for the mean response $E(Y \mid x_0)$:} Captures uncertainty in estimating the regression line.
+    \[\hat{y}_0 \pm t_{\alpha/2,\,n-2}\,s\sqrt{\frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}}\]
+  \item \textbf{Prediction interval for a single new observation $y_0$:} Always \textbf{wider} than the confidence interval because it adds individual noise ($+1$ inside the square root):
+    \[\hat{y}_0 \pm t_{\alpha/2,\,n-2}\,s\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}}\]
+  \item \textbf{Tolerance interval:} Covers a specified proportion (e.g., $95\%$) of the entire population with a chosen confidence level.
+\end{itemize}
+
+\subsection{Regression Diagnostics}
+Check all three assumptions on the residuals $e_i = y_i - \hat{y}_i$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Normality:} Histogram, normal Q--Q plot (points should hug the diagonal), and \textbf{Shapiro--Wilk test} ($p \ge 0.05$ supports normality). If non-normal or skewed, consider a \textbf{Box--Cox power transformation} on $Y$.
+  \item \textbf{Constant variance (homoscedasticity):} Residuals-vs-fitted plot (look for a flat random cloud with no funnel shape) and \textbf{Breusch--Pagan test} ($p \ge 0.05$ supports equal variance).
+  \item \textbf{Independence:} Residuals-vs-order plot and \textbf{Durbin--Watson test} (statistic near $2$ and $p \ge 0.05$ indicate no autocorrelation).
+\end{itemize}
+
+\subsection{Principal Component Analysis (PCA)}
+PCA reduces a large set of correlated numerical variables $X_1, \dots, X_p$ into a smaller set of \textbf{uncorrelated} linear combinations called principal components ($Z_1, \dots, Z_p$) ordered by decreasing variance: $\mathrm{Var}(Z_1) \ge \mathrm{Var}(Z_2) \ge \dots \ge \mathrm{Var}(Z_p)$.
+
+\textbf{Core objectives:} Dimension reduction, clustering/indexing observations via PC scores, and visualizing high-dimensional data in 2D using a biplot.
+
+\textbf{Step-by-step PCA procedure:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt]
+  \item Check correlations among the original numerical variables (PCA is useful only when variables are correlated).
+  \item Center every variable (subtract its mean). \textbf{Standardize} (divide by standard deviation) whenever variables have different units or scales.
+  \item Compute the covariance matrix $S$ (same units) or correlation matrix $R$ (standardized data).
+  \item Compute the eigenvalues $\lambda_1 \ge \dots \ge \lambda_p$ and unit-length eigenvectors $u_1, \dots, u_p$.
+  \item Select $m < p$ components to retain.
+  \item Project the observations onto the selected eigenvectors to obtain uncorrelated PC scores: $Z_i = u_{i1}X_1 + \dots + u_{ip}X_p$.
+\end{enumerate}
+
+\textbf{Variance explained and choosing $m$:}
+Each eigenvalue $\lambda_i$ equals $\mathrm{Var}(Z_i)$, and the proportion of total variance explained by PC$_i$ is $\lambda_i / \sum_{j=1}^p \lambda_j$. Use three criteria together:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
+  \item \textbf{Cumulative variance:} Retain enough PCs to capture roughly $70\%$--$90\%$ of total variance.
+  \item \textbf{Kaiser criterion:} On standardized data (correlation matrix), retain PCs with $\lambda_i > 1$ (each explains more variance than one original variable).
+  \item \textbf{Scree plot:} Plot $\lambda_i$ against component number and keep PCs before the ``elbow'' where the slope flattens.
+\end{itemize}
+
+\textbf{Reading a biplot:}
+Points represent observations (scores on PC1 and PC2). Arrows represent original variables (loadings):
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
+  \item Small angle between two arrows $\Rightarrow$ strong positive correlation.
+  \item Opposite arrows ($180^\circ$) $\Rightarrow$ strong negative correlation.
+  \item Perpendicular arrows ($90^\circ$) $\Rightarrow$ uncorrelated variables.
+  \item Longer arrows $\Rightarrow$ better represented on that 2D plane.
+\end{itemize}
+
+\subsection{PCA vs.\ Factor Analysis (FA) and Rotation}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{PCA:} Exact linear transformation of variables aimed at maximizing \emph{total} variance explained. No underlying error model is assumed.
+  \item \textbf{Factor Analysis (FA):} Models observed variables as linear combinations of hidden common factors plus unique error. Separates \textbf{communality} (proportion of a variable's variance shared with common factors) from uniqueness.
+  \item \textbf{Rotation (e.g., Varimax):} Rotates extracted factor axes to achieve a cleaner structure where each variable loads strongly on only one factor, simplifying interpretation.
+\end{itemize}
+
+\clearpage
+
+% ====================================================================
+\part{Simulation and Design of Experiments (Prof.\ Pau Fonseca Casas)}
+% ====================================================================
+
+\section{Introduction to Modeling, Digital Twins and VV\&A}
+
+\subsection{Fundamental Properties of a Model}
+According to Stachowiak's general model theory, every model has three defining properties:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Mapping:} A model is always a representation of an original (natural or artificial) system.
+  \item \textbf{Reduction:} It captures only the attributes relevant to the study and omits unnecessary details.
+  \item \textbf{Pragmatism:} It is built for a specific user, question, and time horizon; no single model fits every purpose.
+\end{enumerate}
+
+\subsection{Model Classification and Digital Twins}
+Models are commonly classified along three axes:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Static vs.\ Dynamic:} Static models ignore time (e.g., a snapshot or spreadsheet); dynamic models evolve over time.
+  \item \textbf{Deterministic vs.\ Stochastic:} Deterministic models contain no randomness; stochastic models include probability distributions and random inputs.
+  \item \textbf{Continuous vs.\ Discrete:} Continuous models change state smoothly (differential equations); discrete models change state only at distinct event times.
+\end{itemize}
+A \textbf{Digital Twin} is a continuously synchronized virtual replica of a physical system fed by live real-world data. When the real system changes, the model updates alongside it so stakeholders can test decisions safely before changing reality.
+
+\subsection{Verification, Validation and Accreditation (VV\&A)}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Verification:} ``Did we build the model right?'' Confirms the computerized model faithfully implements the conceptual model with no programming or logical defects.
+  \item \textbf{Validation:} ``Did we build the right model?'' Compares model behavior to the real system to confirm it is sufficiently accurate for the intended goal.
+  \item \textbf{Accreditation:} Official acceptance and sign-off by the authority/client that the model is approved for a specific operational use.
+\end{itemize}
+
+\subsection{Three Philosophical Views of Validation}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Rationalism:} A model is valid if it is deduced logically from accepted, self-evident premises and assumptions.
+  \item \textbf{Empiricism:} Every assumption and intermediate step must be tested and confirmed directly against observed empirical data.
+  \item \textbf{Positive economics:} The realism of assumptions does not matter; a model is valid if its predictions match observed outcomes accurately.
+\end{itemize}
+
+\subsection{Four Types of Errors in VV\&A}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
+  \item \textbf{Type I error (model builder's risk):} Rejecting a valid model.
+  \item \textbf{Type II error (model user's risk):} Accepting an invalid model (often the most costly risk).
+  \item \textbf{Type III error:} Solving the \emph{wrong problem} entirely.
+  \item \textbf{Type IV error:} Incorrectly interpreting a correctly rejected hypothesis.
+\end{itemize}
+
+\subsection{Validation Levels and Naylor--Finger Approach}
+Key levels validated throughout a continuous collaborative VV\&A process:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Data validity:} Input data, sources, and fitted probability distributions are accurate and tested (using Chi-square or Kolmogorov--Smirnov goodness-of-fit tests).
+  \item \textbf{Conceptual model validity:} Underlying structural theories, diagrams, and assumptions accurately represent the real system.
+  \item \textbf{Operational validity:} Simulation outputs match real-system behavior to the required accuracy. Checked via \textbf{calibration} (objective comparison against historical data) and \textbf{Turing tests} (subjective expert review comparing real vs.\ simulated outputs).
+  \item \textbf{Experimentation and solution validity:} Experimental design and recommended decisions remain valid in the real context.
+\end{itemize}
+\textbf{Naylor and Finger's 3-step validation framework:} (1) Build a model with high face validity (reasonable to experts); (2) empirically test structural and data assumptions; (3) compare model input--output transformations against the real system.
+
+\subsection{VV\&A Techniques}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
+  \item \textbf{Informal:} Face validation, expert walkthroughs, structured reviews.
+  \item \textbf{Formal:} Mathematical proofs and formal specification checking.
+  \item \textbf{Static:} Desk-checking, structured walkthroughs, syntax and consistency checks \emph{without} executing the model.
+  \item \textbf{Dynamic:} Executing the model and inspecting behavior via \textbf{traces} (step-by-step event logs), sensitivity analysis, extreme-condition tests, and animations.
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Discrete Simulation Engines and aGPSS Concepts}
+
+\subsection{Anatomy of a Discrete-Event Simulation Engine}
+In a discrete-event simulation, system state changes only at instantaneous \textbf{event} timestamps (such as an arrival or a departure). Every engine tracks:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Simulation clock:} Current simulated time.
+  \item \textbf{System state variables:} Queue lengths, busy/idle servers, active entities.
+  \item \textbf{Future Event List (FEL) / event calendar:} Time-ordered list of scheduled future events.
+  \item \textbf{Statistical accumulators:} Waiting times, queue lengths, server utilization, throughput.
+\end{itemize}
+
+\subsection{Three Discrete Simulation World Views}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.23\textwidth}p{0.44\textwidth}p{0.25\textwidth}@{}}
+\toprule
+\textbf{World View} & \textbf{Mechanism} & \textbf{Key Trade-off} \\
+\midrule
+Event Scheduling & Advances the clock directly to the earliest event in the FEL and invokes its event procedure (e.g., Arrival, Departure). & Fast execution and tight control; harder to maintain for complex systems. \\
+Activity Scanning & Advances clock in fixed increments or scans every activity's start condition each cycle. & Clear condition-based logic; slower because inactive rules are checked repeatedly. \\
+Process Interaction & Follows each entity's lifecycle through ordered resource and delay steps (used by aGPSS). & Most intuitive for queueing models; engine handles event lists internally. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Queueing Systems (\texorpdfstring{$M/M/1$}{M/M/1} Example)}
+Kendall notation summarizes a queue as $A/B/s$: arrival distribution ($A$), service distribution ($B$), and number of parallel servers ($s$). In an $M/M/1$ queue, arrivals are Poisson (exponential inter-arrival times), service times are exponential, and there is $1$ server. Typical outputs are average waiting time in queue, average queue length, server utilization, and total customers served.
+
+\subsection{Core aGPSS Concepts (No Code)}
+In aGPSS (a process-interaction simulation language), active entities called \textbf{transactions} move through a chain of conceptual blocks representing system logic:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Generate / Terminate:} Create transactions according to an inter-arrival pattern and destroy them upon exit while counting completed units.
+  \item \textbf{Advance:} Delay a transaction for a deterministic or random duration (modeling service or travel time).
+  \item \textbf{Seize / Release:} Claim and free a \textbf{facility} (a single-capacity server, such as one machine or clerk).
+  \item \textbf{Enter / Leave:} Claim and free units of a \textbf{storage} (a multi-capacity resource, such as a room holding several stations).
+  \item \textbf{Arrive / Depart (Queue):} Track waiting-time and queue-length statistics around a waiting line.
+  \item \textbf{Test / Transfer / Gate:} Control routing using logical conditions, probability splits, or server availability (free vs.\ busy).
+  \item \textbf{Assign (Let) and Functions:} Store transaction attributes and define empirical or continuous/discrete probability curves.
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Randomness, RNG and Random Variate Generation}
+
+\subsection{Pseudo-Random Numbers and Desirable Properties}
+True randomness is hard to reproduce in experiments. Simulation engines instead generate \textbf{pseudo-random numbers} $U_i \sim \text{Uniform}(0,1)$ using deterministic arithmetic formulas initialized by a \textbf{seed}. Reusing the same seed reproduces the exact same experiment for debugging and fair comparison of alternatives.
+
+A good Random Number Generator (RNG) must satisfy:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
+  \item \textbf{Uniformity:} Values spread evenly over $[0,1)$.
+  \item \textbf{Independence:} Consecutive values show no serial correlation or repeating pattern.
+  \item \textbf{Long period:} Many numbers generated before the sequence cycles.
+  \item \textbf{Speed and portability:} Fast execution with identical behavior across platforms.
+\end{itemize}
+
+\subsection{Linear Congruential Generator (LCG)}
+The classic LCG recurrence is:
+\[Z_i = (a Z_{i-1} + c) \bmod m, \qquad U_i = \frac{Z_i}{m}\]
+where $Z_0$ is the seed, $a$ is the multiplier, $c$ is the increment, and $m$ is the modulus.
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
+  \item \textbf{Mixed LCG ($c > 0$):} Can achieve full period $m$ if it satisfies the Hull--Dobell theorem.
+  \item \textbf{Multiplicative LCG ($c = 0$):} Cannot achieve full period $m$ (maximum period is at most $m-1$, since $0$ is absorbing).
+\end{itemize}
+
+\textbf{Hull--Dobell Theorem (necessary and sufficient for full period $m$ when $c > 0$):}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item $c$ and $m$ are relatively prime ($\gcd(c, m) = 1$).
+  \item Every prime factor $q$ of $m$ also divides $a - 1$.
+  \item If $m$ is divisible by $4$, then $a - 1$ must be divisible by $4$.
+\end{enumerate}
+\textbf{Practical design rule:} Choosing $m = 2^b$, $a = 4k + 1$, and $c$ odd (with positive integers $a, c, k$) guarantees full period $m$ and enables fast binary arithmetic.
+
+\subsection{Testing RNG Quality and Benford's Law}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Empirical tests:} Statistical checks on generated sequences, including \textbf{Chi-square} and \textbf{Kolmogorov--Smirnov} tests (for uniformity), plus \textbf{runs}, \textbf{gap}, and autocorrelation tests (for independence).
+  \item \textbf{Theoretical tests:} Mathematical analysis of the generator's lattice structure, most notably the \textbf{spectral test} (detects parallel hyperplanes in higher dimensions).
+  \item \textbf{Benford's Law:} In many natural datasets spanning orders of magnitude, leading digit $d \in \{1,\dots,9\}$ occurs with probability:
+    \[P(d) = \log_{10}\!\left(1 + \frac{1}{d}\right)\]
+    For example, digit $1$ occurs $30.1\%$ of the time, while digit $9$ occurs only $4.6\%$ of the time.
+\end{itemize}
+
+\subsection{Random Variate Generation (RVG)}
+Given $U \sim \text{Uniform}(0,1)$, simulation engines transform $U$ into samples from any target distribution:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2.5pt]
+  \item \textbf{Inverse Transform Method:} Invert the CDF analytically and set $X = F^{-1}(U)$.
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item Uniform$(a,b)$: $X = a + (b-a)U$.
+      \item Exponential$(\lambda)$: $X = -\frac{1}{\lambda}\ln(1 - U)$ (or equivalently $-\frac{1}{\lambda}\ln(U)$).
+    \end{itemize}
+  \item \textbf{Composition Method:} When the PDF is a weighted mixture $f(x) = \sum p_i f_i(x)$, use $U_1$ to choose component $i$ and then sample from $f_i$.
+  \item \textbf{Convolution Method:} Build $X$ as a sum of independent simpler variates (for example, Erlang$(k, \lambda)$ as the sum of $k$ independent Exponential$(\lambda)$ variates).
+  \item \textbf{Acceptance--Rejection Method:} When $F^{-1}$ has no closed form, draw a candidate $x$ from an easy covering function $g(x) \ge f(x)$ and accept $x$ if a second uniform draw falls below $f(x)/g(x)$.
+  \item \textbf{Generating Normal variates:} Use the exact \textbf{Box--Muller} transform on two independent uniforms ($Z_1 = \sqrt{-2\ln U_1}\cos(2\pi U_2)$), or approximate using the \textbf{Central Limit Theorem}: $X \approx \mu + \sigma\!\left(\sum_{k=1}^{12} U_k - 6\right)$.
+\end{enumerate}
+
+% --------------------------------------------------------------------
+\section{Design of Experiments (DOE)}
+
+\subsection{DOE Goals, Terminology and Core Principles}
+Design of Experiments plans structured tests to discover which inputs affect an output, find optimal settings, and minimize wasted runs.
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
+  \item \textbf{Factors:} Controllable input variables changed deliberately.
+  \item \textbf{Levels:} Specific values assigned to each factor (e.g., Low/High).
+  \item \textbf{Response:} Measured output variable of interest.
+  \item \textbf{Randomization:} Running experiments in random order to average out unknown time trends.
+  \item \textbf{Replication:} Repeating identical factor combinations to estimate pure experimental error (required to test interactions statistically).
+  \item \textbf{Blocking:} Grouping similar experimental units to isolate known nuisance variability.
+\end{itemize}
+
+\subsection{Why Ceteris Paribus Fails vs.\ Two-Factor ANOVA}
+The \textbf{\emph{ceteris paribus}} (one-factor-at-a-time) strategy holds all factors constant while varying one. While intuitive, it \textbf{cannot detect interactions} between factors (situations where the effect of factor~$A$ depends on the level of factor~$B$) and therefore risks stopping at a suboptimal setting.
+
+\textbf{Two-factor ANOVA} studies factor~$A$, factor~$B$, and their interaction $A \times B$ simultaneously:
+\[SST = SS_A + SS_B + SS_{AB} + SSE\]
+Replications ($n \ge 2$ per cell) are essential so that $SSE$ can be estimated separately from $SS_{AB}$ to form valid $F$-tests.
+
+\subsection{\texorpdfstring{$2^k$}{2-k} Factorial Designs and Yates Notation}
+A $2^k$ design evaluates $k$ factors each at 2 levels: Low ($-$) and High ($+$). With $n$ replications per combination, total runs equal $n \cdot 2^k$. \textbf{Yates notation} names each treatment by listing only the lowercase letters of factors set to High, using $(1)$ when all factors are Low:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Run (Yates)} & \textbf{$A$} & \textbf{$B$} & \textbf{$AB$} & \textbf{Meaning} & \textbf{Total} \\
+\midrule
+$(1)$ & $-$ & $-$ & $+$ & Both Low & $Y_{(1)}$ \\
+$a$ & $+$ & $-$ & $-$ & $A$ High, $B$ Low & $Y_a$ \\
+$b$ & $-$ & $+$ & $-$ & $A$ Low, $B$ High & $Y_b$ \\
+$ab$ & $+$ & $+$ & $+$ & Both High & $Y_{ab}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each interaction column sign is the product of its component factor signs (e.g., $AB = A \times B$). Multiply each column by the response totals to obtain its \textbf{contrast} ($w$), then compute effects and sums of squares:
+\[\text{Effect} = \frac{w}{n \cdot 2^{k-1}}, \qquad SS = \frac{w^2}{n \cdot 2^k}\]
+For $k = 2$:
+\begin{align*}
+w_A &= Y_a + Y_{ab} - Y_{(1)} - Y_b,\\
+w_B &= Y_b + Y_{ab} - Y_{(1)} - Y_a,\\
+w_{AB} &= Y_{(1)} + Y_{ab} - Y_a - Y_b.
+\end{align*}
+
+\subsection{Yates' Algorithm (Simplifying Large \texorpdfstring{$2^k$}{2-k} Designs)}
+For larger $k$ (e.g., $k = 3$ or $4$), \textbf{Yates' algorithm} computes all contrasts efficiently without writing out the full sign matrix:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt]
+  \item List treatment totals in standard Yates order: $(1), a, b, ab, c, ac, bc, abc, \dots$
+  \item Perform $k$ identical column passes. In each pass, take consecutive pairs $(u, v)$: put all sums $u + v$ in the top half of the new column, then all differences $v - u$ in the bottom half.
+  \item After $k$ passes, the top entry is the grand total and every remaining entry is the contrast $w$ for that treatment's main effect or interaction.
+\end{enumerate}
+
+\subsection{Fractional Factorial Designs and Confounding}
+As $k$ grows, full $2^k$ designs become expensive (e.g., $k=7 \Rightarrow 128$ runs). A \textbf{fractional factorial design} ($2^{k-p}$) runs a balanced fraction of all combinations (e.g., half or quarter). The trade-off is \textbf{confounding} (aliasing): two or more effects share the exact same sign column and cannot be separated mathematically. Relying on parsimony, experimenters assume high-order interactions (such as 3-way or higher) are negligible so main effects and 2-way interactions remain estimable with far fewer runs.

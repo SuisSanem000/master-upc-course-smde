@@ -18,6 +18,7 @@ Use these prompts when starting or closing a chat in Google Antigravity IDE:
 
 ## Latest Updates
 
+- **2026-12-20**: Renamed summary guides to `SMDE - kindle.pdf` and `SMDE - pc.pdf`, and generated rewritten in-scope original slide material PDFs `SMDE - original.pdf` (PC A4) and `SMDE - original - kindle.pdf` (Kindle A5) — 26 pages each with identical page numbering and 56 clickable TOC links. Logged in [9.md](ai-assistant/logs/2026-12-20/9.md).
 - **2026-12-20**: Updated all workspace and log links after project folders were renamed (`homework-1-q1-q3` → `1-homework`, `final-exam-project` → `2-final-exam-preparation`). Logged in [8.md](ai-assistant/logs/2026-12-20/8.md).
 - **2026-12-20**: Built SMDE Final Exam Study Guides v1 in [projects/2-final-exam-preparation/](projects/2-final-exam-preparation/README.md) (`SMDE_Final_Exam_Guide_Kindle.pdf` A5 grayscale and `SMDE_Final_Exam_Guide_Mac.pdf` A4 color) — both 22 pages with identical page numbering, equal weight, grading overview, 5-day study plan, zero code, 13 copied slide decks, and 4 official exercise sheets. Logged in [5.md](ai-assistant/logs/2026-12-20/5.md).
 - **2026-12-20**: Aligned the workspace for native Google Antigravity IDE compatibility: added root [AGENTS.md](AGENTS.md) inlining `ai-assistant/doc/RULES.md`, moved all AI docs into `ai-assistant/doc/`, excluded `github-clone/` paths in `.gitignore`, fixed all relative links, and logged the update in [ai-assistant/logs/2026-12-20/3.md](ai-assistant/logs/2026-12-20/3.md).
@@ -44,6 +45,7 @@ This workspace organizes coursework, documentation, and project deliverables for
 
 ### 2026-12-20
 
+- Renamed summary PDFs to `SMDE - kindle.pdf` and `SMDE - pc.pdf`, and built rewritten in-scope original slide material PDFs `SMDE - original.pdf` and `SMDE - original - kindle.pdf` (26 pages each, identical page numbering) in [projects/2-final-exam-preparation/](projects/2-final-exam-preparation/README.md); logged in [9.md](ai-assistant/logs/2026-12-20/9.md).
 - Fixed all relative links and path references after renaming project folders to `projects/1-homework/` and `projects/2-final-exam-preparation/`; logged in [8.md](ai-assistant/logs/2026-12-20/8.md).
 - Built SMDE Final Exam Study Guides v1 (`Kindle` A5 grayscale & `Mac` A4 color, 22 pages each, identical page numbering) inside [projects/2-final-exam-preparation/](projects/2-final-exam-preparation/README.md) and logged details in [5.md](ai-assistant/logs/2026-12-20/5.md).
 - Completed Phase 1 audit and Phase 2 plan for final exam study guides in [4.md](ai-assistant/logs/2026-12-20/4.md).

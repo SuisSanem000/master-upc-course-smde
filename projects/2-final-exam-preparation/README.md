@@ -19,9 +19,13 @@
 
 ## Generated Deliverables
 
-- [SMDE_Final_Exam_Guide_Kindle.pdf](SMDE_Final_Exam_Guide_Kindle.pdf): A5 (`148mm × 210mm`), single-column, grayscale, 22 pages, 38 clickable TOC links.
-- [SMDE_Final_Exam_Guide_Mac.pdf](SMDE_Final_Exam_Guide_Mac.pdf): A4 desktop size, color palette, 22 pages, 38 clickable TOC links, identical text per page to Kindle.
-- Source files stored under `work/` (`content.tex`, `kindle.tex`, `mac_a5.tex`, `scale_to_a4.py`).
+- **Summary Study Guides (22 pages each, identical page numbering, 38 clickable TOC links)**:
+  - [SMDE - kindle.pdf](SMDE%20-%20kindle.pdf): A5 (`148mm × 210mm`), single-column, grayscale.
+  - [SMDE - pc.pdf](SMDE%20-%20pc.pdf): A4 desktop size, color palette, identical text per page to Kindle.
+- **Rewritten Original Slide Material — In-Scope Chapters Only (26 pages each, identical page numbering, 56 clickable TOC links)**:
+  - [SMDE - original - kindle.pdf](SMDE%20-%20original%20-%20kindle.pdf): A5 (`148mm × 210mm`), single-column, grayscale.
+  - [SMDE - original.pdf](SMDE%20-%20original.pdf): A4 desktop size, color palette, identical text per page to Kindle.
+- Source files stored under `work/` (`content.tex`, `kindle.tex`, `mac_a5.tex`, `original_content.tex`, `original_kindle.tex`, `original_pc_a5.tex`, and `scale_to_a4.py`).
 
 ## Covered Slides (13 PDFs)
 
@@ -59,6 +63,12 @@ Copied into `past-tests/`:
 - **Duplicates resolved**: Folders `16`–`19` were MD5 duplicates of `20`–`23` (`08-11-2026`); only the latest versions were used.
 
 ## Update Log
+
+### 2026-12-20 (Renamed PDFs & Built In-Scope Original Material Editions)
+
+- Renamed summary study guides to `SMDE - kindle.pdf` and `SMDE - pc.pdf`.
+- Generated rewritten textbook-style original material PDFs covering only the in-scope chapters (no omitted low-yield sections, no code blocks): `SMDE - original.pdf` (A4 color) and `SMDE - original - kindle.pdf` (A5 grayscale).
+- Verified 26 pages on both original editions, 0 page-by-page text diffs, 0 non-grayscale RGB operators on Kindle, 56/56 matching clickable TOC links, 0 external links, and 0 slide citations.
 
 ### 2026-12-20 (Second-Pass Audit & Polish)
 
