@@ -1,3 +1,8 @@
+## Table of Contents
+
+- [Grade Calculation](#grade-calculation)
+- [Commitments and Dates](#commitments--dates-today-nov-11-2026)
+
 # SMDE — Course Grading & Commitments
 
 ## Grade Calculation

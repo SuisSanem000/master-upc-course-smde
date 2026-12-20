@@ -10,8 +10,8 @@
 ## Current Status Summary
 
 - **Date**: December 20, 2026
-- **Active Phase**: Hand-off checkpoint saved after PCA course materials and Question 4 assignment prompt were added in commit `7594874`.
-- **Details**: Root layout remains aligned (`ai-assistant/`, `projects/`, `resources/`, `README.md`). `resources/` and `projects/homework-1-q1-q3/` remain untouched.
+- **Active Phase**: Workspace aligned for native Google Antigravity IDE compatibility (`AGENTS.md` + `ai-assistant/doc/` and `ai-assistant/logs/`).
+- **Details**: All AI docs moved into `ai-assistant/doc/`, root `AGENTS.md` created to inline `ai-assistant/doc/RULES.md`, `.gitignore` updated for `github-clone/`, and all relative links fixed. `resources/` and `projects/homework-1-q1-q3/` remain untouched.
 
 ## Course Milestones
 
@@ -24,7 +24,7 @@
 
 ## Workspace and Git Status
 
-- **Top-Level Structure**: `ai-assistant/`, `projects/`, `resources/`, `README.md`.
+- **Top-Level Structure**: `AGENTS.md`, `README.md`, `ai-assistant/` (`doc/` and `logs/`), `projects/`, `resources/`.
 - **Git Branch**: `main` (tracking local commits only; never pushed to `origin` unless explicitly instructed).
 - **Environment**: `git`, `R`, `Rscript`, `python3`, `pdflatex`, and `xelatex` verified on macOS (`zsh`).
 

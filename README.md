@@ -1,25 +1,40 @@
 ## Table of Contents
 
+- [Chat Pick-Up and Hand-Off Prompts](#chat-pick-up--hand-off-prompts)
 - [Latest Updates](#latest-updates)
 - [Workspace Overview](#workspace-overview)
 - [Activity Log](#activity-log)
 
 # SMDE Course Workspace
 
+## Chat Pick-Up & Hand-Off Prompts
+
+Use these prompts when starting or closing a chat in Google Antigravity IDE:
+
+- **Pick-Up Prompt (Start of Chat)**:
+  > Read `README.md`, `ai-assistant/doc/PROJECT_STATE.md`, `ai-assistant/doc/LATEST_CHECKPOINT.md`, and ONLY the single most recent `.md` file in the latest `ai-assistant/logs/YYYY-MM-DD/` folder. Follow all rules in `AGENTS.md`, log your full response in the next sequential daily log file, commit locally without pushing, and reply ONLY with the link to that log file.
+- **Hand-Off Prompt (End of Chat)**:
+  > Update `ai-assistant/doc/LATEST_CHECKPOINT.md`, `ai-assistant/doc/PROJECT_STATE.md`, and root `README.md` with today's status and next actions. Save a concise hand-off summary in the next sequential `ai-assistant/logs/YYYY-MM-DD/<n>.md` file, commit locally without pushing, and reply ONLY with the link to that log file.
+
 ## Latest Updates
 
-- **2026-12-20**: Saved a hand-off summary in `ai-assistant/logs/2026-12-20/1.md`, updated `LATEST_CHECKPOINT.md` and `PROJECT_STATE.md` to reflect the new PCA lecture, lab, and Question 4 assignment materials (commit `7594874`), and committed locally.
+- **2026-12-20**: Aligned the workspace for native Google Antigravity IDE compatibility: added root [AGENTS.md](AGENTS.md) inlining `ai-assistant/doc/RULES.md`, moved all AI docs into `ai-assistant/doc/`, excluded `github-clone/` paths in `.gitignore`, fixed all relative links, and logged the update in [ai-assistant/logs/2026-12-20/3.md](ai-assistant/logs/2026-12-20/3.md).
+- **2026-12-20**: Saved a hand-off summary in [ai-assistant/logs/2026-12-20/1.md](ai-assistant/logs/2026-12-20/1.md), updated `LATEST_CHECKPOINT.md` and `PROJECT_STATE.md` to reflect the new PCA lecture, lab, and Question 4 assignment materials (commit `7594874`), and committed locally.
 - **2026-12-07**: Reorganized workspace root to match the standard layout (`ai-assistant/`, `projects/`, `resources/`, `README.md`), audited all files read-only, moved legacy `doc/` and `logs/` into their proper folders, and synced global state in `ai-assistant/`.
 
 ## Workspace Overview
 
 This workspace organizes coursework, documentation, and project deliverables for **Statistical Modelling and Design of Experiments (SMDE)** (MIRI, FIB - UPC, Fall 2026).
 
-- `ai-assistant/`: Global rules, environment notes, course state, checkpoints, and daily response logs.
-  - [RULES.md](ai-assistant/RULES.md)
-  - [PROJECT_STATE.md](ai-assistant/PROJECT_STATE.md)
-  - [LATEST_CHECKPOINT.md](ai-assistant/LATEST_CHECKPOINT.md)
-  - [ENVIRONMENT.md](ai-assistant/ENVIRONMENT.md)
+- [AGENTS.md](AGENTS.md): Native Google Antigravity IDE rules entry point (automatically inlines `ai-assistant/doc/RULES.md`).
+- `ai-assistant/`: Contains only two folders:
+  - `ai-assistant/doc/`: Global rules, environment notes, course state, checkpoints, and reference docs.
+    - [RULES.md](ai-assistant/doc/RULES.md)
+    - [PROJECT_STATE.md](ai-assistant/doc/PROJECT_STATE.md)
+    - [LATEST_CHECKPOINT.md](ai-assistant/doc/LATEST_CHECKPOINT.md)
+    - [ENVIRONMENT.md](ai-assistant/doc/ENVIRONMENT.md)
+    - [SMDE course grading overview.md](ai-assistant/doc/SMDE%20course%20grading%20overview.md)
+  - `ai-assistant/logs/`: Daily response logs (`YYYY-MM-DD/<n>.md`).
 - `projects/`: Isolated per-project workspaces (`<project-name>/README.md`, `AI_CONTEXT.md`, `PLAN_AND_SPEC.md`, `work/`, `deliverable/`).
 - `resources/`: **Read-only** original course materials, datasets, assignment prompts, and historical backups.
 
@@ -27,15 +42,17 @@ This workspace organizes coursework, documentation, and project deliverables for
 
 ### 2026-12-20
 
-- Saved hand-off summary in `ai-assistant/logs/2026-12-20/1.md`.
-- Updated `ai-assistant/LATEST_CHECKPOINT.md` and `ai-assistant/PROJECT_STATE.md` to note the PCA course materials, `Lab_PCA.R`, Question 4 prompt, and Dec 17 last session note added in commit `7594874`.
+- Aligned workspace for native Antigravity IDE compatibility: created root [AGENTS.md](AGENTS.md), standardized `ai-assistant/` to `doc/` and `logs/` only, added `github-clone/` exclusions to `.gitignore`, fixed all relative links across `README.md`, `ai-assistant/doc/`, and `ai-assistant/logs/`, and logged details in [3.md](ai-assistant/logs/2026-12-20/3.md).
+- Resumed workspace context and logged entry [2.md](ai-assistant/logs/2026-12-20/2.md).
+- Saved hand-off summary in [1.md](ai-assistant/logs/2026-12-20/1.md).
+- Updated [LATEST_CHECKPOINT.md](ai-assistant/doc/LATEST_CHECKPOINT.md) and [PROJECT_STATE.md](ai-assistant/doc/PROJECT_STATE.md) to note the PCA course materials, `Lab_PCA.R`, Question 4 prompt, and Dec 17 last session note added in commit `7594874`.
 
 ### 2026-12-07
 
 - Aligned root folder layout to `ai-assistant/`, `projects/`, `resources/`, and `README.md`.
 - Migrated legacy `doc/` files: moved AI global configs to `ai-assistant/` and archived Homework 1 docs under `projects/homework-1-q1-q3/work/doc/`.
 - Moved `logs/2026-12-06/` into `ai-assistant/logs/2026-12-06/` and removed the duplicate root grading overview file.
-- Synchronized `ai-assistant/RULES.md`, `ai-assistant/ENVIRONMENT.md`, `ai-assistant/PROJECT_STATE.md`, and `ai-assistant/LATEST_CHECKPOINT.md`.
+- Synchronized `RULES.md`, `ENVIRONMENT.md`, `PROJECT_STATE.md`, and `LATEST_CHECKPOINT.md`.
 
 ### 2026-12-06
 

@@ -46,4 +46,9 @@ _build/
 *.toc
 ociamthesismain.pdf
 
+# Cloned external/teammate repositories
+**/github-clone/
+projects/**/github-clone/
+resources/**/github-clone/
+
 
