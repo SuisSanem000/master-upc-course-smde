@@ -1,0 +1,534 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{1.6cm}
+\noindent{\color{accent}\rule{\textwidth}{2pt}}
+\vspace{0.6cm}
+
+{\Huge\bfseries\color{accent} SMDE\\[0.2cm] Final Exam Study Guide\par}
+\vspace{0.4cm}
+{\large Statistical Modelling and Design of Experiments\par}
+{\normalsize MIRI -- FIB, UPC (Fall 2026)\par}
+
+\vspace{0.8cm}
+\noindent{\color{rulegray}\rule{\textwidth}{0.8pt}}
+\vspace{0.6cm}
+
+\noindent\fcolorbox{accent}{accentbg}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\textbf{Target:} Agile \textasciitilde70\% exam score (high-yield concepts + solved Q\&A).\\[4pt]
+\textbf{Balance:} Equal weight (50\% Statistics, 50\% Simulation \& DOE).\\[4pt]
+\textbf{Format:} Theory and output interpretation only. No code required.\\[4pt]
+\textbf{Edition:} Identical page numbering on Kindle (A5) and Mac (A4).%
+}}
+
+\vfill
+\noindent{\small\color{muted} Self-contained study edition $\cdot$ December 20, 2026}
+\end{titlepage}
+\setcounter{page}{2}
+
+\tableofcontents
+\clearpage
+
+\section*{Course Overview, Grading \& Study Plan}
+\addcontentsline{toc}{section}{Course Overview, Grading \& Study Plan}
+{\small\setlength{\parskip}{1.5pt}
+
+\subsection*{Grading and Exam Rules}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Final grade split:} 80\% practical assignments + 20\% final exam.
+  \item \textbf{Practical split:} 40\% Statistics (4 questions, groups of 3) and 40\% Discrete Simulation (aGPSS practicals).
+  \item \textbf{No midterm exam:} The final exam is the only written test. It covers all three course objectives (probability/statistics, simulation, and design of experiments).
+  \item \textbf{Academic integrity:} Any cheating or unauthorized material gives a zero mark.
+\end{itemize}
+
+\subsection*{What This Guide Covers (and Skips)}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Included (equal weight):} Probability and random variables, hypothesis testing and Chi-square, ANOVA, linear regression and PCA, modeling and VV\&A, discrete simulation engines and aGPSS concepts, random number/variate generation, and $2^k$ design of experiments.
+  \item \textbf{Labs as concepts:} Lab topics are explained as workflows and how to read outputs. No R or aGPSS programming code is included.
+  \item \textbf{Skipped as low-yield:} Long mathematical proofs, MANOVA details, Plackett--Burman/Taguchi/response-surface calculus, R index plots, software setup steps, and background research papers.
+  \item \textbf{Past exams note:} No past exam papers are currently in the workspace. Part~2 uses the four official course exercise sheets plus concise exam-style Q\&A aligned to the syllabus.
+\end{itemize}
+
+\subsection*{Short 5-Day Study Plan (10 Hours Total)}
+This plan matches the syllabus self-study load for the final exam:
+
+\vspace{2pt}
+{\small\noindent\begin{tabular}{@{}p{0.15\textwidth}p{0.50\textwidth}p{0.27\textwidth}@{}}
+\toprule
+\textbf{Day} & \textbf{Focus} & \textbf{Check} \\
+\midrule
+Day 1 (2h) & Probability, Distributions, Hypothesis Tests, Chi-square & Solve Q1--Q4, Q8 \\
+Day 2 (2h) & ANOVA, Linear Regression, Diagnostics, PCA & Solve Q5--Q7, Q9 \\
+Day 3 (2h) & Modeling, VV\&A, Simulation Engines, aGPSS concepts & Solve Q10--Q11 \\
+Day 4 (2h) & Randomness, LCG, RVG, Design of Experiments ($2^k$) & Solve Q12--Q13 \\
+Day 5 (2h) & Re-do weak formulas and all Q\&A without looking & Closed-book check \\
+\bottomrule
+\end{tabular}}}
+
+\clearpage
+
+% ====================================================================
+\part{Core Exam Explanations}
+% ====================================================================
+
+\section{Probability and Random Variables}
+
+\subsection{Basic Probability Rules}
+A \textbf{sample space} $S$ is the list of all possible outcomes. An \textbf{event} $A \subseteq S$ is a subset of outcomes. Probabilities always satisfy $0 \le P(A) \le 1$ and $P(S) = 1$.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Complement:} $P(A^c) = 1 - P(A)$.
+  \item \textbf{Union (OR):} $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
+  \item \textbf{Mutually exclusive:} $A$ and $B$ cannot happen together, so $P(A \cap B) = 0$.
+  \item \textbf{Conditional probability:} $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ for $P(B) > 0$.
+  \item \textbf{Independence:} $A$ does not affect $B$, so $P(A \cap B) = P(A)P(B)$ and $P(A \mid B) = P(A)$.
+  \item \textbf{Bayes' rule:} $P(A \mid B) = \frac{P(B \mid A)P(A)}{P(B)}$.
+  \item \textbf{Law of Large Numbers:} As sample size grows, the sample mean gets close to the true expected value.
+\end{itemize}
+
+\subsection{Discrete and Continuous Random Variables}
+A \textbf{random variable} assigns a number to each outcome.
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Discrete (PMF):} $p(x) = P(X = x)$ with $p(x) \ge 0$ and $\sum p(x) = 1$.
+  \item \textbf{Continuous (PDF):} $f(x) \ge 0$ and $\int_{-\infty}^{\infty} f(x)\,dx = 1$. For any single point, $P(X = x) = 0$.
+  \item \textbf{CDF:} $F(x) = P(X \le x)$ is non-decreasing from $0$ to $1$.
+  \item \textbf{Mean and variance:} $E(aX + b) = aE(X) + b$, $E(X+Y) = E(X) + E(Y)$, and $\mathrm{Var}(aX+b) = a^2\mathrm{Var}(X)$. Standard deviation is $\sigma = \sqrt{\mathrm{Var}(X)}$.
+\end{itemize}
+
+\subsection{Core Distributions}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.22\textwidth}p{0.34\textwidth}p{0.36\textwidth}@{}}
+\toprule
+\textbf{Distribution} & \textbf{Key Formula} & \textbf{Mean / Variance \& Use} \\
+\midrule
+Binomial$(n,p)$ & $\binom{n}{k}p^k(1-p)^{n-k}$ & $\mu=np$, $\sigma^2=np(1-p)$. Successes in $n$ trials. \\
+Poisson$(\lambda)$ & $e^{-\lambda}\lambda^k / k!$ & $\mu=\lambda$, $\sigma^2=\lambda$. Rare counts per interval. \\
+Uniform$(a,b)$ & $f(x)=\frac{1}{b-a}$ & $\mu=\frac{a+b}{2}$, $\sigma^2=\frac{(b-a)^2}{12}$. Flat interval. \\
+Exponential$(\lambda)$ & $f(x)=\lambda e^{-\lambda x}$, $F(x)=1-e^{-\lambda x}$ & $\mu=1/\lambda$, $\sigma^2=1/\lambda^2$. Wait time (memoryless). \\
+Normal$(\mu,\sigma^2)$ & $Z=(X-\mu)/\sigma$ & Bell curve. Use $Z$-table after scaling. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Key links:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Poisson approximation to Binomial:} When $n$ is large and $p$ is small, use Poisson with $\lambda = np$.
+  \item \textbf{Poisson and Exponential:} If arrivals follow Poisson with rate $\lambda$, the time between arrivals follows Exponential$(\lambda)$.
+  \item \textbf{Memoryless property:} For Exponential $T$, $P(T > s + t \mid T > s) = P(T > t)$.
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Hypothesis Testing and Chi-Square Tests}
+
+\subsection{Core Testing Logic}
+A hypothesis test checks whether sample data strongly disagrees with a default claim ($H_0$, null hypothesis) in favor of $H_1$ (alternative hypothesis).
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Significance level $\alpha$:} Threshold for rejecting $H_0$ (usually $0.05$).
+  \item \textbf{$p$-value:} Probability of seeing data this extreme if $H_0$ is true. \textbf{Rule:} If $p < \alpha$, reject $H_0$.
+  \item \textbf{Type I error ($\alpha$):} Rejecting a true $H_0$ (false alarm).
+  \item \textbf{Type II error ($\beta$):} Failing to reject a false $H_0$ (missed effect).
+\end{itemize}
+
+\subsection{Comparing Groups: $t$-Test and $F$-Test}
+Before comparing two group means with a two-sample $t$-test, check two assumptions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Normality:} Both samples should look roughly normal (histogram, Q--Q plot, or Shapiro--Wilk test where $p \ge 0.05$ supports normality).
+  \item \textbf{Homoscedasticity (equal variance):} Compare variances with an $F$-test. If variances are equal, use Student's $t$-test. If not, use Welch's $t$-test.
+\end{enumerate}
+
+\subsection{Chi-Square ($\chi^2$) Tests}
+Used for \textbf{categorical counts}, never raw averages. Always compare observed counts ($O$) with expected counts ($E$):
+\[\chi^2 = \sum \frac{(O - E)^2}{E}\]
+If $\chi^2_{\mathrm{obs}} > \chi^2_{\mathrm{df},\alpha}$ (or $p < \alpha$), reject $H_0$. \textbf{Condition:} Most expected counts should be $E \ge 5$; merge small categories if needed.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Goodness-of-fit:} Does one variable follow a target distribution (like a fair die or Normal)? $\mathrm{df} = k - 1 - m$, where $k$ is bins and $m$ is estimated parameters.
+  \item \textbf{Homogeneity:} Do several groups share the same category proportions?
+  \item \textbf{Independence:} Are two categorical variables related in a contingency table ($r$ rows, $c$ columns)? Expected count is $E_{ij} = \frac{(\text{row } i\text{ total})(\text{col } j\text{ total})}{N}$, and $\mathrm{df} = (r-1)(c-1)$.
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Analysis of Variance (ANOVA)}
+
+\subsection{Why ANOVA Instead of Multiple $t$-Tests?}
+ANOVA compares the means of $k \ge 3$ groups at once. Running many pairwise $t$-tests inflates the overall Type~I error rate: with $m$ tests at $\alpha=0.05$, the family-wise error grows to $1 - (1-\alpha)^m$.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item $H_0: \mu_1 = \mu_2 = \dots = \mu_k$ (all group means are equal).
+  \item $H_1:$ At least one group mean is different.
+\end{itemize}
+
+\subsection{ANOVA Decomposition and Table}
+Total variation splits into \textbf{between-group} variation ($SSB$) and \textbf{within-group} error ($SSE$): $SST = SSB + SSE$.
+\[SSB = \sum_{j=1}^{k} n_j(\bar{x}_j - \bar{x})^2, \qquad SSE = \sum_{j=1}^{k}\sum_{i=1}^{n_j}(x_{ij} - \bar{x}_j)^2\]
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Source} & \textbf{SS} & \textbf{df} & \textbf{MS} & \textbf{$F$-ratio} \\
+\midrule
+Between groups & $SSB$ & $k - 1$ & $MSB = SSB/(k-1)$ & $F = MSB / MSE$ \\
+Within (error) & $SSE$ & $N - k$ & $MSE = SSE/(N-k)$ & \\
+\midrule
+Total & $SST$ & $N - 1$ & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+If $F > F_{\alpha}(k-1,\,N-k)$, reject $H_0$. Large $MSB$ relative to $MSE$ means group means differ more than random noise inside groups.
+
+\subsection{Assumptions and Post-Hoc Tests}
+\textbf{Assumptions (check on residuals):} Independence of observations, normality within each group, and equal variance across groups (homoscedasticity). Boxplots give a quick visual check; Levene's or Bartlett's test checks variance formally.
+
+If ANOVA rejects $H_0$, it only says \emph{some} mean differs. Use a \textbf{post-hoc test} to find \emph{which} pairs differ while controlling Type~I error:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Bonferroni:} Divides $\alpha$ by the number of comparisons. Very simple, slightly conservative.
+  \item \textbf{LSD (Least Significant Difference):} Less conservative; higher risk of false positives if many pairs exist.
+  \item \textbf{Tukey's HSD:} Best standard choice for all pairwise comparisons with controlled family-wise error.
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Linear Regression and PCA}
+
+\subsection{Simple and Multiple Linear Regression}
+Simple linear regression models a straight-line link between predictor $X$ and response $Y$:
+\[Y = \beta_0 + \beta_1 X + \varepsilon\]
+\textbf{Ordinary Least Squares (OLS)} picks $\hat{\beta}_0, \hat{\beta}_1$ to minimize the sum of squared residuals $SSE = \sum (y_i - \hat{y}_i)^2$:
+\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}}, \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}\]
+where $S_{xx} = \sum(x_i-\bar{x})^2$ and $S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y})$.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Correlation $r$:} Linear strength between two numeric variables, $-1 \le r \le 1$.
+  \item \textbf{Slope test:} $H_0: \beta_1 = 0$ uses $t = \hat{\beta}_1 / SE(\hat{\beta}_1)$ with $\mathrm{df} = n - 2$, where $s = \sqrt{SSE/(n-2)}$ and $SE(\hat{\beta}_1) = s/\sqrt{S_{xx}}$.
+  \item \textbf{$R^2$:} Fraction of variance in $Y$ explained by the model: $R^2 = 1 - SSE/SST$.
+  \item \textbf{Multiple regression:} Adds more predictors ($Y = \beta_0 + \beta_1 X_1 + \dots + \beta_p X_p + \varepsilon$). Use \textbf{adjusted $R^2$} because regular $R^2$ always rises when you add variables. Check the overall $F$-test and individual coefficient $t$-tests. Watch for \textbf{multicollinearity} (predictors strongly correlated with each other).
+  \item \textbf{Confidence vs.\ prediction interval:} A confidence interval estimates the \emph{mean} response at $x_0$. A prediction interval predicts a \emph{single new observation} at $x_0$, so it is always wider.
+\end{itemize}
+
+\subsection{Residual Diagnostics (Required Conditions)}
+Always check residuals $e_i = y_i - \hat{y}_i$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Normality:} Shapiro--Wilk test ($p \ge 0.05$ is good) and Q--Q plot. If skewed, a \textbf{Box--Cox transformation} can stabilize it.
+  \item \textbf{Constant variance:} Breusch--Pagan test ($p \ge 0.05$ is good) and residuals-vs-fitted plot (look for random cloud, no funnel).
+  \item \textbf{Independence:} Durbin--Watson test ($p \ge 0.05$ and value near $2$ means no autocorrelation).
+\end{itemize}
+
+\subsection{Principal Component Analysis (PCA)}
+PCA reduces many correlated numeric variables into fewer \textbf{orthogonal (uncorrelated)} linear combinations called principal components (PCs), keeping as much variance as possible.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Scaling:} Always standardize variables (use the \textbf{correlation matrix}) when variables have different units or scales. Use the covariance matrix only when units match and variances are comparable.
+  \item \textbf{Eigenvalues and eigenvectors:} Eigenvectors give the direction of each PC (the \textbf{loadings}). Eigenvalues $\lambda_i$ equal the variance captured by PC$_i$. Total variance explained by PC$_i$ is $\lambda_i / \sum \lambda_j$.
+  \item \textbf{Choosing how many PCs to keep:}
+    \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+      \item \textbf{Cumulative variance:} Keep enough PCs to explain roughly 70\%--90\% of total variance.
+      \item \textbf{Kaiser rule:} On standardized data, keep PCs with eigenvalue $\lambda_i > 1$.
+      \item \textbf{Scree plot:} Keep PCs before the ``elbow'' where the curve flattens.
+    \end{enumerate}
+  \item \textbf{Biplot reading:} Points are observations (PC scores); arrows are original variables (loadings). Arrows pointing together are positively correlated; opposite arrows are negatively correlated; $90^\circ$ arrows are uncorrelated; longer arrows are better represented.
+  \item \textbf{PCA vs.\ Factor Analysis (FA):} PCA explains \emph{total} variance using exact linear combinations. FA models \emph{latent} common factors and separates \textbf{communality (shared variance)} from unique error. \textbf{Rotation} (such as Varimax) makes factor loadings easier to interpret.
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Modeling, Digital Twins and VV\&A}
+
+\subsection{What Is a Model?}
+A model represents a real system so we can analyze or test decisions safely. According to Stachowiak's general model theory, every model has three fundamental properties:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Mapping:} It represents a real or imagined original system.
+  \item \textbf{Reduction:} It keeps only relevant features and drops unnecessary details.
+  \item \textbf{Pragmatism:} It serves a specific user, purpose, and time frame.
+\end{enumerate}
+A \textbf{Digital Twin} is a live virtual copy of a physical system that stays synchronized with real data (IT/OT convergence). If the real system changes, the model updates with it.
+
+\subsection{Verification, Validation and Accreditation (VV\&A)}
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Verification:} ``Did we build the model right?'' Checks that the computer implementation matches the conceptual model (free of coding or logic bugs).
+  \item \textbf{Validation:} ``Did we build the right model?'' Checks that the model represents the real system accurately enough for its purpose.
+  \item \textbf{Accreditation (official approval):} Formal decision by the client or authority that the model is accepted for a specific use.
+\end{itemize}
+
+\subsection{Three Philosophical Views of Validation}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Rationalism:} Validity follows logically from clear, accepted premises and assumptions.
+  \item \textbf{Empiricism:} Every assumption and model step must be verified against observed real-world data.
+  \item \textbf{Positive economics (instrumentalism):} Assumptions do not matter; the model is valid if it accurately predicts outcomes.
+\end{itemize}
+
+\subsection{VV\&A Errors, Levels and Techniques}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Model builder's risk (Type I):} Rejecting a valid model.
+  \item \textbf{Model user's risk (Type II):} Accepting an invalid model (often the most costly).
+  \item \textbf{Type III error:} Solving the \emph{wrong problem} entirely.
+  \item \textbf{Validation levels:} \emph{Data validity} (good input data), \emph{Conceptual validity} (correct assumptions and diagrams), \emph{Operational validity} (outputs match reality, using \textbf{calibration} or a \textbf{Turing test} where experts compare real vs.\ simulated outputs), \emph{Experimentation validity}, and \emph{Solution validity}.
+  \item \textbf{Techniques:} \emph{Static} (code walkthroughs, desk checking without running) vs.\ \emph{Dynamic} (running tests and inspecting a \textbf{trace} of step-by-step events). \emph{Informal} (expert reviews) vs.\ \emph{Formal} (mathematical proofs).
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Discrete Simulation Engines and aGPSS Concepts}
+
+\subsection{Continuous vs.\ Discrete Systems}
+In a \textbf{continuous} system, state variables change smoothly over time (often differential equations). In a \textbf{discrete-event} system, the state changes only at distinct points in time when an \textbf{event} occurs (such as a customer arriving or leaving).
+
+Every discrete simulation engine maintains:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Simulation clock:} Tracks current simulated time.
+  \item \textbf{Future Event List (FEL) / event calendar:} Stores scheduled future events sorted by timestamp.
+  \item \textbf{State variables and statistics:} Tracks queue length, server busy status, wait times, and utilization.
+\end{itemize}
+
+\subsection{Three Discrete Simulation World Views}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.23\textwidth}p{0.44\textwidth}p{0.25\textwidth}@{}}
+\toprule
+\textbf{Approach} & \textbf{How It Works} & \textbf{Strength / Trade-off} \\
+\midrule
+Event Scheduling & Jumps clock directly to the next event in the FEL and runs its event routine. & Very fast and flexible; harder to write for large models. \\
+Activity Scanning & Advances time in fixed ticks or checks all activity conditions each cycle. & Easy to read logic; slower due to checking inactive rules. \\
+Process Interaction & Models each entity's full lifecycle as a sequence of steps (used by aGPSS). & Most intuitive for queues; engine manages pausing and resuming. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Queueing Basics and Core aGPSS Concepts (No Code)}
+In an $M/M/1$ queue, arrivals follow a Poisson process (exponential inter-arrival times), service times are exponential, and there is $1$ server. Key metrics are average queue length, average waiting time, and server utilization.
+
+In aGPSS, \textbf{transactions} (entities like customers or trucks) flow through conceptual blocks from start to finish:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Generate / Terminate:} Create transactions entering the system and remove them when finished (counting completed runs).
+  \item \textbf{Advance:} Hold a transaction for a delay representing service or travel time.
+  \item \textbf{Seize / Release:} Reserve and free a \textbf{single-capacity} resource (a facility, like one machine or cashier).
+  \item \textbf{Enter / Leave:} Reserve and free a \textbf{multi-capacity} resource (a storage, like a room with 4 tables).
+  \item \textbf{Arrive / Depart (Queue):} Record waiting statistics before and after a queue.
+  \item \textbf{Test / Transfer / Gate:} Route transactions based on conditions, probabilities, or whether a server is free/busy.
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Randomness, RNG and Random Variate Generation}
+
+\subsection{Deterministic vs.\ Stochastic Systems}
+A \textbf{deterministic} system always gives the exact same output from the same input. A \textbf{stochastic (random)} system contains uncertainty and uses probability distributions. Computers generate \textbf{pseudo-random numbers} $U \sim \text{Uniform}(0,1)$ using deterministic formulas so experiments stay \textbf{reproducible} by setting the same \textbf{seed}.
+
+\subsection{Linear Congruential Generator (LCG)}
+The most common classic RNG is:
+\[Z_i = (a Z_{i-1} + c) \bmod m, \qquad U_i = \frac{Z_i}{m}\]
+Here $Z_0$ is the seed, $a$ is the multiplier, $c$ is the increment, and $m$ is the modulus. If $c > 0$, it is a \textbf{mixed} LCG. If $c = 0$, it is a \textbf{multiplicative} LCG.
+
+\textbf{Hull--Dobell Theorem (full period $m$ for a mixed LCG):}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item $c$ and $m$ are relatively prime ($\gcd(c,m) = 1$).
+  \item $a - 1$ is divisible by every prime factor of $m$.
+  \item $a - 1$ is divisible by $4$ if $m$ is divisible by $4$.
+\end{enumerate}
+
+\textbf{Testing RNG quality:} Good generators need long period, fast speed, uniformity, and independence. Test them with \textbf{empirical tests} (Chi-square goodness-of-fit, Kolmogorov--Smirnov, runs/gap tests for independence) and \textbf{theoretical tests} (the \textbf{spectral test} for lattice structure). \textbf{Benford's Law} states that in many real-life datasets, leading digit $d$ appears with probability $P(d) = \log_{10}(1 + 1/d)$ (digit $1$ appears $\approx 30.1\%$ of the time).
+
+\subsection{Random Variate Generation (RVG)}
+Once you have $U \sim \text{Uniform}(0,1)$, convert it to a target distribution:
+\begin{itemize}[leftmargin=1.4em,itemsep=2.5pt]
+  \item \textbf{Inverse Transform:} Best when the CDF $F(x)$ can be inverted easily. Set $X = F^{-1}(U)$.
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item Uniform$(a,b)$: $X = a + (b-a)U$.
+      \item Exponential$(\lambda)$: $X = -\frac{1}{\lambda}\ln(1-U)$ (or $-\frac{1}{\lambda}\ln(U)$).
+    \end{itemize}
+  \item \textbf{Composition:} When a PDF is a weighted mix of simpler distributions, first pick which component using $U_1$, then sample from it.
+  \item \textbf{Convolution:} Express $X$ as a sum of simpler independent variables (e.g., Erlang as sum of Exponentials).
+  \item \textbf{Acceptance--Rejection:} Used when $F^{-1}$ has no simple formula. Draw a candidate from an easy covering curve and accept it if a second uniform value falls under the target PDF.
+  \item \textbf{Normal generation:} Use the \textbf{Box--Muller} transform on two uniforms, or approximate with the \textbf{Central Limit Theorem} (sum of 12 uniforms minus 6).
+\end{itemize}
+
+% --------------------------------------------------------------------
+\section{Design of Experiments (DOE)}
+
+\subsection{Core Principles and Why Ceteris Paribus Fails}
+An experiment changes controlled inputs (\textbf{factors}) at chosen values (\textbf{levels}) to observe an output (\textbf{response}). Three core principles keep results reliable:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Randomization:} Assign run order randomly to cancel hidden trends.
+  \item \textbf{Replication:} Repeat runs under the same settings to measure random error (needed to test interactions in ANOVA).
+  \item \textbf{Blocking:} Group similar experimental units together to remove known nuisance variation.
+\end{itemize}
+
+The \textbf{\emph{ceteris paribus}} (one-factor-at-a-time) approach holds all other factors fixed while varying one. It is simple, but it \textbf{fails to detect interactions} between factors and can miss the true optimum. \textbf{Two-factor ANOVA} tests factor~$A$, factor~$B$, and their interaction $A \times B$ together (replications are required to compute the error sum of squares).
+
+\subsection{$2^k$ Factorial Designs and Yates Notation}
+A $2^k$ design tests $k$ factors each at 2 levels: Low ($-$) and High ($+$). With $n$ replications, total runs are $n \cdot 2^k$. \textbf{Yates notation} labels each run by the lowercase letters of factors set to High (and $(1)$ when all are Low).
+
+For $k = 2$ factors ($A, B$), the sign table and effect formulas are:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Run (Yates)} & \textbf{$A$} & \textbf{$B$} & \textbf{$AB$} & \textbf{Response Total} \\
+\midrule
+$(1)$ & $-$ & $-$ & $+$ & $Y_{(1)}$ \\
+$a$ & $+$ & $-$ & $-$ & $Y_a$ \\
+$b$ & $-$ & $+$ & $-$ & $Y_b$ \\
+$ab$ & $+$ & $+$ & $+$ & $Y_{ab}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Multiply each column's signs by the response totals to get the \textbf{contrast}, then divide by $n \cdot 2^{k-1}$ to get the \textbf{effect}:
+\[\text{Effect}(A) = \frac{Y_a + Y_{ab} - Y_{(1)} - Y_b}{n \cdot 2^{k-1}}\]
+For larger $k$, \textbf{Yates' algorithm} computes all contrasts quickly by repeated pair addition and subtraction.
+
+\subsection{Fractional Factorials and Confounding}
+When $k$ is large, a full $2^k$ design requires too many runs. A \textbf{fractional factorial design} ($2^{k-p}$) runs only a fraction of combinations. The trade-off is \textbf{confounding (mixed effects)}: two effects share the same sign column and cannot be separated. For \textbf{parsimony (simplicity)}, engineers assume high-order interactions (like 3-way) are negligible so main effects stay clear.
+
+\clearpage
+
+% ====================================================================
+\part{Exam Q\&A}
+% ====================================================================
+
+\section*{Section A: Official Statistics Exercises (Solved, No Code)}
+\addcontentsline{toc}{section}{Section A: Official Statistics Exercises (Solved, No Code)}
+
+\subsection*{Q1. Poisson Distribution -- Road Accidents}
+\textbf{Question:} The number of road accidents per day follows a Poisson distribution with mean $\lambda = 4$. Out of $100$ days, how many days have (i) no accident, (ii) at least 2 accidents, and (iii) at most 3 accidents?
+
+\textbf{Answer:} Use $P(X = k) = e^{-4}\frac{4^k}{k!}$ (with $e^{-4} \approx 0.0183$):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item (i) $P(X=0) = e^{-4} \approx 0.0183 \Rightarrow 100 \times 0.0183 \approx \mathbf{1.83}$ \textbf{days} ($\approx 2$ days).
+  \item (ii) $P(X \ge 2) = 1 - [P(0)+P(1)] = 1 - (0.0183 + 4\times 0.0183) = 1 - 0.0916 = 0.9084 \Rightarrow \mathbf{90.84}$ \textbf{days} ($\approx 91$ days).
+  \item (iii) $P(X \le 3) = P(0)+P(1)+P(2)+P(3) = 0.0183 + 0.0733 + 0.1465 + 0.1954 = 0.4335 \Rightarrow \mathbf{43.35}$ \textbf{days} ($\approx 43$ days).
+\end{itemize}
+
+\subsection*{Q2. Exponential Distribution -- Fan Lifetime}
+\textbf{Question:} Fan lifetime $T$ (hours) follows an Exponential distribution with $\lambda = 0.0003$. What fraction of fans last at least $10{,}000$ hours? If a redesign gives $\lambda = 0.00035$, would more or fewer fans last at least $10{,}000$ hours?
+
+\textbf{Answer:} For Exponential$(\lambda)$, $P(T \ge t) = e^{-\lambda t}$.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item For $\lambda = 0.0003$: $P(T \ge 10{,}000) = e^{-3} \approx \mathbf{0.0498}$ ($\mathbf{4.98\%}$).
+  \item For $\lambda = 0.00035$: $P(T \ge 10{,}000) = e^{-3.5} \approx \mathbf{0.0302}$ ($\mathbf{3.02\%}$).
+  \item \textbf{Conclusion:} \textbf{Fewer} fans last $10{,}000$ hours because a higher failure rate $\lambda$ lowers the mean lifetime ($1/\lambda$).
+\end{itemize}
+
+\subsection*{Q3. Exponential Distribution -- Barge Inter-Arrivals}
+\textbf{Question:} Time $T$ between barges is Exponential with mean $8$ minutes. (a) Find $P(T < 5)$. (b) Find time $t$ such that we are $95\%$ sure the gap is greater than $t$.
+
+\textbf{Answer:} Since mean $= 1/\lambda = 8$, we have $\lambda = 1/8 = 0.125\text{ min}^{-1}$.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item (a) $P(T < 5) = 1 - e^{-0.125 \times 5} = 1 - e^{-0.625} \approx \mathbf{0.4647}$ ($\mathbf{46.47\%}$).
+  \item (b) Solve $P(T > t) = e^{-0.125t} = 0.95 \Rightarrow t = -\frac{\ln(0.95)}{0.125} \approx \mathbf{0.4103}$ \textbf{minutes} ($\approx 24.6$ seconds).
+\end{itemize}
+
+\subsection*{Q4. Poisson Approximation -- Factory Accidents}
+\textbf{Question:} Suppose a worker has a small annual fatal-accident probability $p$, and the factory has $n = 300$ workers. How do you find $P(\text{at least } 2 \text{ accidents})$?
+
+\textbf{Answer:} Because $n$ is large and $p$ is very small, approximate Binomial$(300, p)$ with Poisson$(\lambda = 300p)$. Then compute:
+\[P(X \ge 2) = 1 - P(X=0) - P(X=1) = 1 - e^{-\lambda}(1 + \lambda)\]
+
+\subsection*{Q5. One-Way ANOVA by Hand -- Caffeine Experiment}
+\textbf{Question:} Three groups ($n_j = 5$, $N = 15$) take test scores:
+G1 (Control): $\{75,77,79,81,83\}$; G2 (Mild): $\{80,82,84,86,88\}$; G3 (Jolt): $\{70,72,74,76,78\}$. Does caffeine affect test scores at $\alpha = 0.05$? (Given $F_{0.05}(2,12) = 3.89$.)
+
+\textbf{Answer:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Group means: $\bar{x}_1 = 79$, $\bar{x}_2 = 84$, $\bar{x}_3 = 74$. Grand mean: $\bar{x} = 79$.
+  \item $SSB = 5(79-79)^2 + 5(84-79)^2 + 5(74-79)^2 = 0 + 125 + 125 = \mathbf{250}$.
+  \item Inside each group, squared deviations are $(-4)^2+(-2)^2+0+2^2+4^2 = 40$, so $SSE = 40 + 40 + 40 = \mathbf{120}$.
+  \item Degrees of freedom: $\mathrm{df}_B = 3-1 = 2$, $\mathrm{df}_W = 15-3 = 12$.
+  \item Mean squares: $MSB = 250/2 = \mathbf{125}$, $MSE = 120/12 = \mathbf{10}$.
+  \item Test statistic: $F = 125/10 = \mathbf{12.5}$.
+  \item \textbf{Decision:} Since $F = 12.5 > 3.89$, \textbf{reject $H_0$}. Caffeine significantly affects test scores.
+\end{itemize}
+
+\subsection*{Q6. $t$-Test and ANOVA Workflow Interpretation (Iris Data)}
+\textbf{Question:} In the lab exercise comparing \emph{Sepal Width} across 3 iris species, what is the correct analytical workflow and how do you decide which test to trust (without writing code)?
+
+\textbf{Answer:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Summarize each group (mean, median, SD) and inspect histograms/density curves/boxplots for skewness and outliers.
+  \item Check normality per group (e.g., Shapiro--Wilk: $p \ge 0.05$ supports normality).
+  \item Check equal variance (homoscedasticity) with an $F$-test (for 2 groups) or Levene's/Bartlett's test (for 3 groups). If $p < 0.05$, variances differ.
+  \item For 2 groups, run a Student's $t$-test (equal variances) or Welch's $t$-test (unequal variances). For 3 groups, run one-way ANOVA ($H_0$: all means equal).
+  \item If ANOVA gives $p < 0.05$, run a post-hoc test (Tukey's HSD or Bonferroni) to identify which species pairs differ while controlling Type~I error.
+\end{enumerate}
+
+\subsection*{Q7. Simple Linear Regression by Hand \& Diagnostics}
+\textbf{Question:} Fit a linear model between Study Hours ($X$) and Exam Score ($Y$):
+$X = \{20, 14, 12, 20, 33, 38\}$, $Y = \{75, 85, 72, 88, 92, 99\}$ ($n=6$).
+Find the regression line, predict $Y$ for $X=15$, interpret $t_{0.975,4} = 2.776$, and explain the three required residual checks.
+
+\textbf{Answer:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Means: $\bar{x} = 22.8333$, $\bar{y} = 85.1667$.
+  \item Sums: $S_{xx} = 544.8333$, $S_{xy} = 444.1667$, $S_{yy} = 522.8333$.
+  \item Slope and intercept: $\hat{\beta}_1 = 444.1667 / 544.8333 = \mathbf{0.8152}$, $\hat{\beta}_0 = 85.1667 - 0.8152(22.8333) = \mathbf{66.5522}$.
+  \item \textbf{Model:} $\hat{Y} = 66.5522 + 0.8152X$ ($R^2 = \mathbf{0.6926}$, about $69.3\%$ explained).
+  \item \textbf{Prediction at $X=15$:} $\hat{Y}(15) = 66.5522 + 0.8152(15) = \mathbf{78.78}$.
+  \item \textbf{Meaning of $2.776$:} It is the two-sided $95\%$ critical $t$-value for $\mathrm{df} = n-2 = 4$. With $s = 6.3390$ and $SE(\hat{\beta}_1) = 0.2716$, the slope statistic is $t = 0.8152/0.2716 = \mathbf{3.0019} > 2.776$, so we reject $H_0:\beta_1=0$. The $95\%$ CI for slope is $(0.0613,\;1.5691)$ (does not include $0$).
+  \item \textbf{Residual checks:}
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item \emph{Normality} (Shapiro--Wilk): $p \ge 0.05$ supports normal residuals.
+      \item \emph{Constant variance} (Breusch--Pagan): $p \ge 0.05$ supports equal spread.
+      \item \emph{Independence} (Durbin--Watson): $p \ge 0.05$ (statistic near $2$) supports no autocorrelation.
+    \end{itemize}
+\end{itemize}
+
+\clearpage
+\section*{Section B: High-Yield Practice Exam Q\&A}
+\addcontentsline{toc}{section}{Section B: High-Yield Practice Exam Q\&A}
+
+\subsection*{Q8. Chi-Square Test of Independence}
+\textbf{Question:} A survey tests whether study mode (Online vs.\ In-person) is independent of passing an exam. Observed counts: Online = (30 Pass, 10 Fail); In-person = (20 Pass, 40 Fail). Test at $\alpha = 0.05$ ($\chi^2_{1,0.05} = 3.841$).
+
+\textbf{Answer:} Total $N = 100$. Row totals: $40$ (Online), $60$ (In-person). Column totals: $50$ (Pass), $50$ (Fail).
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Expected counts: Online Pass $= \frac{40\times 50}{100} = 20$, Fail $= 20$; In-person Pass $= 30$, Fail $= 30$. All $E \ge 5$ (valid).
+  \item $\chi^2 = \frac{(30-20)^2}{20} + \frac{(10-20)^2}{20} + \frac{(20-30)^2}{30} + \frac{(40-30)^2}{30} = 5 + 5 + 3.333 + 3.333 = \mathbf{16.667}$.
+  \item Degrees of freedom: $\mathrm{df} = (2-1)(2-1) = 1$.
+  \item \textbf{Decision:} Since $16.667 > 3.841$, \textbf{reject $H_0$}. Study mode and passing are not independent.
+\end{itemize}
+
+\subsection*{Q9. PCA Output Interpretation}
+\textbf{Question:} You run PCA on $4$ standardized variables and obtain eigenvalues $\lambda_1 = 2.4$, $\lambda_2 = 1.0$, $\lambda_3 = 0.4$, $\lambda_4 = 0.2$. (a) How much variance do the first two PCs explain? (b) Which PCs does the Kaiser rule keep? (c) How do you interpret two arrows pointing at $90^\circ$ on a biplot?
+
+\textbf{Answer:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item (a) Total variance $= 2.4 + 1.0 + 0.4 + 0.2 = 4.0$. Variance explained by PC1 + PC2 $= (2.4+1.0)/4.0 = \mathbf{85\%}$.
+  \item (b) The Kaiser rule keeps eigenvalues $> 1$, so it strictly keeps \textbf{PC1} only ($\lambda_1 = 2.4$). Note that PC2 is right on the border ($1.0$) and raises explained variance to $85\%$, so in practice keeping 2 PCs is also easy to defend.
+  \item (c) Two arrows at $90^\circ$ mean those two original variables are nearly \textbf{uncorrelated}.
+\end{itemize}
+
+\subsection*{Q10. Modeling and VV\&A Concepts}
+\textbf{Question:} Explain the difference between Verification, Validation, and Accreditation. What is a Type~III error?
+
+\textbf{Answer:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Verification:} Checks the model implementation is bug-free and matches the conceptual design (``built the model right?'').
+  \item \textbf{Validation:} Checks the model represents reality accurately enough for the goal (``built the right model?'').
+  \item \textbf{Accreditation:} Official decision accepting the model for a specific operational use.
+  \item \textbf{Type~III error:} Building and validating a model for the \emph{wrong problem}.
+\end{itemize}
+
+\subsection*{Q11. Discrete Simulation Engines and aGPSS Concepts}
+\textbf{Question:} (a) Which simulation world view jumps directly from one event timestamp to the next using a Future Event List? (b) In aGPSS concepts, when do you model a resource as a \emph{facility} vs.\ a \emph{storage}?
+
+\textbf{Answer:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item (a) \textbf{Event Scheduling} jumps the simulation clock directly to the earliest timestamp in the Future Event List and executes that event's logic.
+  \item (b) Use a \textbf{facility} (Seize/Release) for a \textbf{single-capacity} server (one machine or one clerk). Use a \textbf{storage} (Enter/Leave) for a \textbf{multi-capacity} resource (for example, 5 identical servers or 10 parking spots).
+\end{itemize}
+
+\subsection*{Q12. RNG (LCG) and Inverse Transform Sampling}
+\textbf{Question:} Consider the LCG $Z_i = (5 Z_{i-1} + 3) \bmod 16$ with seed $Z_0 = 7$. (a) Find the first three pseudo-random numbers $U_1, U_2, U_3$. (b) Does this LCG have full period $m=16$? (c) Using $U = 0.25$, generate an Exponential($\lambda = 0.5$) variate.
+
+\textbf{Answer:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item (a) $Z_1 = (35+3)\bmod 16 = 6 \Rightarrow U_1 = 6/16 = \mathbf{0.375}$; $Z_2 = (30+3)\bmod 16 = 1 \Rightarrow U_2 = 1/16 = \mathbf{0.0625}$; $Z_3 = (5+3)\bmod 16 = 8 \Rightarrow U_3 = 8/16 = \mathbf{0.500}$.
+  \item (b) Check Hull--Dobell: (1) $\gcd(3,16)=1$ (yes); (2) only prime factor of $16$ is $2$, and $a-1=4$ is divisible by $2$ (yes); (3) $16$ is divisible by $4$, and $a-1=4$ is divisible by $4$ (yes). \textbf{Yes, full period $16$.}
+  \item (c) Inverse Transform: $X = -\frac{1}{\lambda}\ln(1-U) = -\frac{1}{0.5}\ln(0.75) \approx \mathbf{0.5754}$. (Using the equivalent form $-\frac{1}{\lambda}\ln(U)$ gives $2.7726$.)
+\end{itemize}
+
+\subsection*{Q13. $2^2$ Factorial Design (DOE)}
+\textbf{Question:} An unreplicated ($n=1$) $2^2$ experiment measures yield with totals: $(1)=20$, $a=30$, $b=24$, $ab=44$. Compute main effects $A$, $B$, and interaction $AB$. Why is this better than \emph{ceteris paribus}?
+
+\textbf{Answer:} Here $n \cdot 2^{k-1} = 1 \cdot 2^1 = 2$. Using the $2^2$ sign table:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item $\text{Effect}(A) = (30 + 44 - 20 - 24)/2 = 30/2 = \mathbf{+15.0}$.
+  \item $\text{Effect}(B) = (24 + 44 - 20 - 30)/2 = 18/2 = \mathbf{+9.0}$.
+  \item $\text{Effect}(AB) = (44 + 20 - 30 - 24)/2 = 10/2 = \mathbf{+5.0}$.
+  \item \textbf{Why better:} Changing one factor at a time (\emph{ceteris paribus}) only sees $(a-(1))=10$ for $A$, missing the positive \textbf{interaction} ($AB=+5$) where raising both $A$ and $B$ together gives extra yield.
+\end{itemize}

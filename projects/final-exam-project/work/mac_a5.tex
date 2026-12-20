@@ -1,0 +1,41 @@
+\documentclass[9.5pt]{article}
+\usepackage[paperwidth=148mm,paperheight=210mm,left=12mm,right=12mm,top=14mm,bottom=14mm,includeheadfoot,headsep=5mm,footskip=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarks=true,bookmarksopen=true]{hyperref}
+
+% Mac desktop color palette (exact same layout & metrics as Kindle)
+\definecolor{accent}{RGB}{27,54,93}
+\definecolor{accentbg}{RGB}{237,242,247}
+\definecolor{rulegray}{RGB}{160,174,192}
+\definecolor{muted}{RGB}{90,104,120}
+
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-12pt \@plus -3pt \@minus -2pt}{5pt}{\large\bfseries\color{accent}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-8pt \@plus -2pt \@minus -1pt}{3pt}{\normalsize\bfseries\color{accent}}}
+\renewcommand{\part}{\@startsection{part}{0}{\z@}{8pt}{10pt}{\centering\LARGE\bfseries\color{accent}}}
+\makeatother
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}SMDE Final Exam Study Guide}
+\fancyhead[R]{\footnotesize\color{muted}Mac Edition (A4)}
+\fancyfoot[C]{\footnotesize\color{muted}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+\input{content.tex}
+\end{document}

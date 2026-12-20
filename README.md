@@ -18,6 +18,7 @@ Use these prompts when starting or closing a chat in Google Antigravity IDE:
 
 ## Latest Updates
 
+- **2026-12-20**: Built SMDE Final Exam Study Guides v1 in [projects/final-exam-project/](projects/final-exam-project/README.md) (`SMDE_Final_Exam_Guide_Kindle.pdf` A5 grayscale and `SMDE_Final_Exam_Guide_Mac.pdf` A4 color) — both 21 pages with identical page numbering, equal weight, grading overview, 5-day study plan, zero code, 13 copied slide decks, and 4 official exercise sheets. Logged in [5.md](ai-assistant/logs/2026-12-20/5.md).
 - **2026-12-20**: Aligned the workspace for native Google Antigravity IDE compatibility: added root [AGENTS.md](AGENTS.md) inlining `ai-assistant/doc/RULES.md`, moved all AI docs into `ai-assistant/doc/`, excluded `github-clone/` paths in `.gitignore`, fixed all relative links, and logged the update in [ai-assistant/logs/2026-12-20/3.md](ai-assistant/logs/2026-12-20/3.md).
 - **2026-12-20**: Saved a hand-off summary in [ai-assistant/logs/2026-12-20/1.md](ai-assistant/logs/2026-12-20/1.md), updated `LATEST_CHECKPOINT.md` and `PROJECT_STATE.md` to reflect the new PCA lecture, lab, and Question 4 assignment materials (commit `7594874`), and committed locally.
 - **2026-12-07**: Reorganized workspace root to match the standard layout (`ai-assistant/`, `projects/`, `resources/`, `README.md`), audited all files read-only, moved legacy `doc/` and `logs/` into their proper folders, and synced global state in `ai-assistant/`.
@@ -42,6 +43,8 @@ This workspace organizes coursework, documentation, and project deliverables for
 
 ### 2026-12-20
 
+- Built SMDE Final Exam Study Guides v1 (`Kindle` A5 grayscale & `Mac` A4 color, 21 pages each, identical page numbering) inside [projects/final-exam-project/](projects/final-exam-project/README.md) and logged details in [5.md](ai-assistant/logs/2026-12-20/5.md).
+- Completed Phase 1 audit and Phase 2 plan for final exam study guides in [4.md](ai-assistant/logs/2026-12-20/4.md).
 - Aligned workspace for native Antigravity IDE compatibility: created root [AGENTS.md](AGENTS.md), standardized `ai-assistant/` to `doc/` and `logs/` only, added `github-clone/` exclusions to `.gitignore`, fixed all relative links across `README.md`, `ai-assistant/doc/`, and `ai-assistant/logs/`, and logged details in [3.md](ai-assistant/logs/2026-12-20/3.md).
 - Resumed workspace context and logged entry [2.md](ai-assistant/logs/2026-12-20/2.md).
 - Saved hand-off summary in [1.md](ai-assistant/logs/2026-12-20/1.md).
