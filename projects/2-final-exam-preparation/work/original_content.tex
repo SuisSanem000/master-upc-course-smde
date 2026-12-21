@@ -177,6 +177,7 @@ Large values of $\chi^2$ indicate strong disagreement between data and the null 
   \item \textbf{Test of homogeneity:} Tests whether $P$ populations share the same probability distribution across $k$ categories inside a contingency table. Expected counts:
     \[E_{i,j} = \frac{n_{i,\cdot}\, n_{\cdot,j}}{n}, \qquad \mathrm{df} = (k-1)(P-1)\]
   \item \textbf{Test of independence:} Tests whether two categorical variables recorded on one population are statistically independent. Uses the exact same expected-count formula $E_{ij} = \frac{(\text{row } i\text{ total})(\text{col } j\text{ total})}{N}$ and $\mathrm{df} = (r-1)(c-1)$.
+  \item \textbf{Conditional relative frequencies:} Before or alongside $\chi^2$, compute row or column percentages $P(\text{Outcome} \mid \text{Group}) = O_{ij} / \text{Group total}$ to quantify how category rates shift across groups.
 \end{enumerate}
 
 \subsection{Worked Slide Example: Repair Service Priority}
@@ -253,6 +254,7 @@ Rejecting $H_0$ only shows that \emph{not all} group means are equal. Post-hoc t
   \item \textbf{Bonferroni correction:} Adjusts significance threshold to $\alpha' = \alpha / m$ for $m$ pairwise comparisons. Simple, safe, slightly conservative.
   \item \textbf{Least Significant Difference (LSD):} Uses pooled $MSE$ for pairwise $t$-tests; higher power, but weaker protection against false positives when $k$ is large.
   \item \textbf{Tukey's HSD (Honest Significant Difference):} Standard method for comparing all pairs with exact control of the family-wise error rate. Outputs adjusted $p$-values and confidence intervals for mean differences (pairs whose interval excludes $0$ differ significantly).
+  \item \textbf{95\% confidence interval overlap rule:} For large samples or summary tables giving $n, \bar{x}, s$, compute $\bar{x} \pm 1.96\frac{s}{\sqrt{n}}$ (or read printed \texttt{LCL}/\texttt{UCL}). If two groups' 95\% intervals do not overlap, conclude a significant difference between their population means. When reviewing R ANOVA output, check all three residual tests (Shapiro--Wilk, Durbin--Watson, Breusch--Pagan) and flag any violated assumption explicitly.
 \end{itemize}
 
 % --------------------------------------------------------------------
@@ -299,7 +301,7 @@ At a new predictor value $x_0$:
 Check all three assumptions on the residuals $e_i = y_i - \hat{y}_i$:
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
   \item \textbf{Normality:} Histogram, normal Q--Q plot (points should hug the diagonal), and \textbf{Shapiro--Wilk test} ($p \ge 0.05$ supports normality). If non-normal or skewed, consider a \textbf{Box--Cox power transformation} on $Y$.
-  \item \textbf{Constant variance (homoscedasticity):} Residuals-vs-fitted plot (look for a flat random cloud with no funnel shape) and \textbf{Breusch--Pagan test} ($p \ge 0.05$ supports equal variance).
+  \item \textbf{Constant variance (homoscedasticity):} Residuals-vs-fitted plot (look for a flat random cloud; a funnel/fan shape widening along $X$ reveals \textbf{heteroscedasticity}) and \textbf{Breusch--Pagan test} ($p \ge 0.05$ supports equal variance).
   \item \textbf{Independence:} Residuals-vs-order plot and \textbf{Durbin--Watson test} (statistic near $2$ and $p \ge 0.05$ indicate no autocorrelation).
 \end{itemize}
 
@@ -334,6 +336,8 @@ Points represent observations (scores on PC1 and PC2). Arrows represent original
   \item Perpendicular arrows ($90^\circ$) $\Rightarrow$ uncorrelated variables.
   \item Longer arrows $\Rightarrow$ better represented on that 2D plane.
 \end{itemize}
+
+\textbf{Interpreting separate variable and individual plots:} On exams displaying pairs such as Dim~1 vs.\ Dim~2 and Dim~2 vs.\ Dim~3, first name each dimension by examining which variables load strongly in the positive and negative directions. Then project the same axis meanings onto the individual plot: observations far along an arrow score high on those variables, and tight clusters indicate similar profiles.
 
 \subsection{PCA vs.\ Factor Analysis (FA) and Rotation}
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
@@ -432,6 +436,14 @@ Process Interaction & Follows each entity's lifecycle through ordered resource a
 \bottomrule
 \end{tabular}
 \end{center}
+
+\subsection{Hand-Trace Rules and Terminating vs.\ Non-Terminating Systems}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Activity Scanning trace ($\Delta t = 1$):} Step through integer ticks $0, 1, 2, \dots$. Any continuous event time is handled on the next integer tick (e.g., $1.5 \to 2$, $2.5 \to 3$). Record \emph{Id, Time, Event time, Next Arrival, Next Exit, Server state, Queue length}. When an arrival and an exit fall on the same tick, strictly follow the specified tie-breaker (\textbf{priority for exits} vs.\ \textbf{priority for arrivals}).
+  \item \textbf{Event Scheduling trace:} Jump straight to the minimum scheduled timestamp in the FEL. For \textbf{batch (group) arrivals}, add all arriving items to the queue together and serve them individually. For \textbf{scheduled server maintenance}, switch server status to \emph{Maintenance} across the outage interval, hold incoming items in the queue, and restart service once maintenance ends.
+  \item \textbf{Terminating (terminal) systems:} Have a natural start and stop condition (e.g., daily store hours 8~am--10~pm, or museum evacuation of 500 visitors). Execute independent replications from the same initial state using different random seeds and compute summary statistics across replications.
+  \item \textbf{Non-terminating systems:} Operate continuously without a fixed end. Discard an initial warm-up period to remove startup bias before collecting steady-state statistics.
+\end{itemize}
 
 \subsection{Queueing Systems (\texorpdfstring{$M/M/1$}{M/M/1} Example)}
 Kendall notation summarizes a queue as $A/B/s$: arrival distribution ($A$), service distribution ($B$), and number of parallel servers ($s$). In an $M/M/1$ queue, arrivals are Poisson (exponential inter-arrival times), service times are exponential, and there is $1$ server. Typical outputs are average waiting time in queue, average queue length, server utilization, and total customers served.
@@ -559,3 +571,5 @@ For larger $k$ (e.g., $k = 3$ or $4$), \textbf{Yates' algorithm} computes all co
 
 \subsection{Fractional Factorial Designs and Confounding}
 As $k$ grows, full $2^k$ designs become expensive (e.g., $k=7 \Rightarrow 128$ runs). A \textbf{fractional factorial design} ($2^{k-p}$) runs a balanced fraction of all combinations (e.g., half or quarter). The trade-off is \textbf{confounding} (aliasing): two or more effects share the exact same sign column and cannot be separated mathematically. Relying on parsimony, experimenters assume high-order interactions (such as 3-way or higher) are negligible so main effects and 2-way interactions remain estimable with far fewer runs.
+
+\textbf{Standard $2^{4-1}$ construction (8 scenarios for 4 factors):} Build the full 8-run $2^3$ table for $A, B, C$ using $-$ and $+$, then define the fourth factor as the generator product $D = A \cdot B \cdot C$. Every factor appears four times at $-$ and four times at $+$ (balanced Resolution~IV design: main effects are unconfounded with 2-factor interactions). When each scenario has $n$ stochastic replications evaluated via random numbers $u \in (0,1)$, average the replicates within each scenario first ($\bar{Y}_i$), then compute each factor's main effect as $\bar{Y}_+ - \bar{Y}_-$.

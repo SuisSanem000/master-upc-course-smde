@@ -45,7 +45,7 @@
   \item \textbf{Included (equal weight):} Probability and random variables, hypothesis testing and Chi-square, ANOVA, linear regression and PCA, modeling and VV\&A, discrete simulation engines and aGPSS concepts, random number/variate generation, and $2^k$ design of experiments.
   \item \textbf{Labs as concepts:} Lab topics are explained as workflows and how to read outputs. No R or aGPSS programming code is included.
   \item \textbf{Skipped as low-yield:} Long mathematical proofs, MANOVA details, Plackett--Burman/Taguchi/response-surface calculus, R index plots, software setup steps, and background research papers.
-  \item \textbf{Past exams note:} No past exam papers are currently in the workspace. Part~2 uses the four official course exercise sheets plus concise exam-style Q\&A aligned to the syllabus.
+  \item \textbf{Past exams note:} All 5 past final exams (2020--2025) are integrated as the primary benchmark. Part~2 combines the 4 official exercise sheets with worked past-exam problems (Section~C).
 \end{itemize}
 
 \subsection*{Short 5-Day Study Plan (10 Hours Total)}
@@ -56,10 +56,10 @@ This plan matches the syllabus self-study load for the final exam:
 \toprule
 \textbf{Day} & \textbf{Focus} & \textbf{Check} \\
 \midrule
-Day 1 (2h) & Probability, Distributions, Hypothesis Tests, Chi-square & Solve Q1--Q4, Q8 \\
-Day 2 (2h) & ANOVA, Linear Regression, Diagnostics, PCA & Solve Q5--Q7, Q9 \\
-Day 3 (2h) & Modeling, VV\&A, Simulation Engines, aGPSS concepts & Solve Q10--Q11 \\
-Day 4 (2h) & Randomness, LCG, RVG, Design of Experiments ($2^k$) & Solve Q12--Q13 \\
+Day 1 (2h) & Probability, Distributions, Hypothesis Tests, Chi-square & Q1--Q4, Q8, Q14, Q20 \\
+Day 2 (2h) & ANOVA, Linear Regression, Diagnostics, PCA & Q5--Q7, Q9, Q15--Q16 \\
+Day 3 (2h) & Modeling, VV\&A, Simulation Engines, Traces & Q10--Q11, Q18--Q19 \\
+Day 4 (2h) & Randomness, LCG, RVG, DOE ($2^k$, $2^{4-1}$) & Q12--Q13, Q17 \\
 Day 5 (2h) & Re-do weak formulas and all Q\&A without looking & Closed-book check \\
 \bottomrule
 \end{tabular}}}
@@ -146,6 +146,7 @@ If $\chi^2_{\mathrm{obs}} > \chi^2_{\mathrm{df},\alpha}$ (or $p < \alpha$), reje
   \item \textbf{Goodness-of-fit:} Does one variable follow a target distribution (like a fair die or Normal)? Degrees of freedom (df, the number of independent values free to vary) is $\mathrm{df} = k - 1 - m$, where $k$ is bins and $m$ is estimated parameters.
   \item \textbf{Homogeneity:} Do several groups share the same category proportions?
   \item \textbf{Independence:} Are two categorical variables related in a contingency table (a grid of counts with $r$ rows and $c$ columns)? Expected count is $E_{ij} = \frac{(\text{row } i\text{ total})(\text{col } j\text{ total})}{N}$, and $\mathrm{df} = (r-1)(c-1)$.
+  \item \textbf{Conditional probabilities (often asked before $\chi^2$):} Divide each cell by its group total: $P(\text{Outcome} \mid \text{Group}) = O_{ij} / \text{Group total}$. Compare these percentages across groups to see \emph{where} the association appears.
 \end{itemize}
 
 % --------------------------------------------------------------------
@@ -188,6 +189,11 @@ If ANOVA rejects $H_0$, it only says \emph{some} mean differs. Use a \textbf{pos
   \item \textbf{Tukey's HSD:} Best standard choice for all pairwise comparisons with controlled family-wise error.
 \end{itemize}
 
+\subsection{Comparing Group Means via 95\% Confidence Intervals}
+When an exam provides group size ($n$), mean ($\bar{x}$), and standard deviation ($s$)---or prints \texttt{LCL}/\texttt{UCL}---compute the 95\% confidence interval for each mean:
+\[\bar{x} \pm 1.96\frac{s}{\sqrt{n}}\]
+If two groups' 95\% intervals \textbf{do not overlap}, conclude that their population means differ significantly. When reading R ANOVA output, also inspect the three diagnostic tests on residuals: Shapiro--Wilk (normality), Durbin--Watson (independence), and Breusch--Pagan (constant variance). If Shapiro--Wilk gives $p < 0.05$, explicitly report that normality is \emph{violated} even when the other two pass.
+
 % --------------------------------------------------------------------
 \section{Linear Regression and PCA}
 
@@ -227,6 +233,7 @@ PCA reduces many correlated numeric variables into fewer \textbf{orthogonal (unc
       \item \textbf{Scree plot:} Keep PCs before the ``elbow'' where the curve flattens.
     \end{enumerate}
   \item \textbf{Biplot reading:} Points are observations (PC scores); arrows are original variables (loadings). Arrows pointing together are positively correlated; opposite arrows are negatively correlated; $90^\circ$ arrows are uncorrelated; longer arrows are better represented.
+  \item \textbf{Interpreting separate variable and individual plots (frequent exam task):} Look at \emph{Dim~1} vs.\ \emph{Dim~2} (and \emph{Dim~3/4} if shown). Group variables pointing in the same direction to \textbf{name each axis} (e.g., ``online service'' vs.\ ``on-board service''). Then read the individual plot using the same directions: individuals on the right score high on variables pointing right, and nearby individuals share similar profiles.
   \item \textbf{PCA vs.\ Factor Analysis (FA):} PCA explains \emph{total} variance using exact linear combinations. FA models \emph{latent} common factors and separates \textbf{communality (shared variance)} from unique error. \textbf{Rotation} (such as Varimax) makes factor loadings easier to interpret.
 \end{itemize}
 
@@ -307,6 +314,13 @@ In aGPSS, \textbf{transactions} (entities like customers or trucks) flow through
   \item \textbf{Test / Transfer / Gate:} Route transactions based on conditions, probabilities, or whether a server is free/busy.
 \end{itemize}
 
+\subsection{Building Simulation Traces by Hand (High-Yield Exam Skill)}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Activity Scanning ($\Delta t = 1$):} Advance the clock in fixed integer ticks ($0, 1, 2, \dots$). Any continuous arrival or exit time is processed at the \emph{next} tick (e.g., $2.5 \to 3$). Track columns: \emph{Id, Time, Event time, Next Arrival, Next Exit, Server, Queue}. Always obey the stated tie-breaker (\textbf{priority for exits} vs.\ \textbf{priority for arrivals}).
+  \item \textbf{Event Scheduling:} Jump directly to the earliest timestamp in the FEL (no fixed ticks). For \textbf{batch arrivals}, add the entire group size to the queue at once, but process items one by one. For \textbf{scheduled maintenance}, set server status to \emph{Maintenance} during the outage window, keep incoming items waiting in the queue, and resume service when maintenance ends.
+  \item \textbf{Terminating vs.\ non-terminating systems:} A \textbf{terminating} system has a natural start and stop (e.g., a shop open 8~am--10~pm, or museum evacuation). Run independent replications with different random seeds from the empty state. A \textbf{non-terminating} system runs indefinitely; discard an initial warm-up period before collecting steady-state statistics.
+\end{itemize}
+
 % --------------------------------------------------------------------
 \section{Randomness, RNG and Random Variate Generation}
 
@@ -378,6 +392,8 @@ For larger $k$, \textbf{Yates' algorithm} computes all contrasts quickly by repe
 
 \subsection{Fractional Factorials and Confounding}
 When $k$ is large, a full $2^k$ design requires too many runs. A \textbf{fractional factorial design} ($2^{k-p}$) runs only a fraction of combinations. The trade-off is \textbf{confounding (mixed effects)}: two effects share the same sign column and cannot be separated. For \textbf{parsimony (simplicity)}, engineers assume high-order interactions (like 3-way) are negligible so main effects stay clear.
+
+\textbf{Building a $2^{4-1}$ design (at most 8 scenarios for 4 factors):} Start with the full $2^3$ sign table for factors $A, B, C$ (8 rows of $-$ and $+$). Set the fourth factor using the generator $D = A \cdot B \cdot C$ (product of signs in each row). This creates a balanced 8-run \textbf{Resolution~IV} design where main effects are clear of 2-factor interactions. With \textbf{replications}, average the replicates in each scenario first, then compute each main effect as $\bar{Y}_{+} - \bar{Y}_{-}$.
 
 \clearpage
 
@@ -535,4 +551,159 @@ Find the regression line, predict $Y$ for $X=15$, interpret $t_{0.975,4} = 2.776
   \item $\text{Effect}(B) = (24 + 44 - 20 - 30)/2 = 18/2 = \mathbf{+9.0}$.
   \item $\text{Effect}(AB) = (44 + 20 - 30 - 24)/2 = 10/2 = \mathbf{+5.0}$.
   \item \textbf{Why better:} Changing one factor at a time (\emph{ceteris paribus}) only sees $(a-(1))=10$ for $A$, missing the positive \textbf{interaction} ($AB=+5$) where raising both $A$ and $B$ together gives extra yield.
+\end{itemize}
+
+\clearpage
+\section*{Section C: Worked Past Final Exam Problems (2020--2025)}
+\addcontentsline{toc}{section}{Section C: Worked Past Final Exam Problems (2020--2025)}
+
+\subsection*{Q14. Airline Contingency Table -- Conditional Probabilities \& \texorpdfstring{$\chi^2$}{Chi-Square} (Jan 2025)}
+\textbf{Question:} $N = 152$ passengers rated satisfaction across three classes:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \textbf{Business} & \textbf{Eco} & \textbf{Eco Plus} & \textbf{Total} \\
+\midrule
+Dissatisfied & $17$ & $33$ & $8$ & $58$ \\
+Satisfied & $60$ & $29$ & $5$ & $94$ \\
+\midrule
+Total & $77$ & $62$ & $13$ & $152$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+(a) Compute conditional probabilities. (b) Test independence at $95\%$ confidence ($\chi^2_{2,0.05} = 5.991$).
+
+\textbf{Answer:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item (a) Conditional satisfaction rates by class:
+    Business: $P(\text{Sat}\mid\text{Bus}) = 60/77 = \mathbf{77.9\%}$ (Dissat: $22.1\%$);
+    Eco: $P(\text{Sat}\mid\text{Eco}) = 29/62 = \mathbf{46.8\%}$ (Dissat: $53.2\%$);
+    Eco Plus: $P(\text{Sat}\mid\text{Eco Plus}) = 5/13 = \mathbf{38.5\%}$ (Dissat: $61.5\%$).
+    Business passengers are far more likely to be satisfied.
+  \item (b) Expected counts $E_{ij} = \frac{\text{row}\times\text{col}}{152}$:
+    Dissat: $(29.382,\;23.658,\;4.961)$; Sat: $(47.618,\;38.342,\;8.039)$.
+    Pearson statistic: $\chi^2 = 5.217 + 3.692 + 1.862 + 3.219 + 2.278 + 1.149 = \mathbf{17.414}$.
+    With $\mathrm{df} = (2-1)(3-1) = 2$, $17.414 > 5.991 \Rightarrow$ \textbf{reject $H_0$}. Satisfaction depends strongly on class.
+\end{itemize}
+
+\subsection*{Q15. ANOVA R Output, Diagnostics \& 95\% CI Comparison (2025)}
+\textbf{Question:} (a) An airline compares \emph{Inflight wifi service} (numeric) across 3 classes (categorical). R prints: Class $F = 4.55$ ($\mathrm{df}=2,149$, $p=0.012$), Shapiro--Wilk $p = 3\times 10^{-5}$, Durbin--Watson $DW=2, p=0.8$, Breusch--Pagan $BP=0.4, p=0.8$. Means (95\% CI): Business $3.60\,[3.30,3.89]$, Eco $2.94\,[2.61,3.26]$, Eco Plus $3.46\,[2.75,4.17]$. Interpret.
+(b) In a stress study, SAS scores are: Normal ($n=119, \bar{x}=35.8, s=13.34$), Mild ($20, 41.2, 14.71$), Moderate ($29, 46.0, 14.46$), Severe ($44, 46.6, 14.94$), Extremely Severe ($16, 51.8, 13.48$). Compute 95\% CIs and compare groups.
+
+\textbf{Answer:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item (a) Use \textbf{one-way ANOVA} (numeric outcome, categorical predictor). The $F$-test rejects equal means ($p=0.012 < 0.05$). Independence (DW $p=0.8$) and constant variance (BP $p=0.8$) are satisfied, \textbf{but normality fails} (Shapiro--Wilk $p < 0.05$), so treat the result cautiously or consider a non-parametric check. Business $[3.30,3.89]$ and Eco $[2.61,3.26]$ do not overlap $\Rightarrow$ Business rates wifi significantly higher than Eco.
+  \item (b) Using $\bar{x} \pm 1.96\,s/\sqrt{n}$:
+    Normal $\mathbf{[33.40,\,38.20]}$,
+    Mild $\mathbf{[34.75,\,47.65]}$,
+    Moderate $\mathbf{[40.74,\,51.26]}$,
+    Severe $\mathbf{[42.19,\,51.01]}$,
+    Extremely Severe $\mathbf{[45.19,\,58.41]}$.
+    Normal does \textbf{not} overlap Moderate, Severe, or Extremely Severe, so its mean SAS is significantly lower than those three groups.
+\end{itemize}
+
+\subsection*{Q16. PCA / FA Eigenvalues and Plot Interpretation (2025)}
+\textbf{Question:} (a) An 8-variable airline survey gives eigenvalues: $3.273\,(40.91\%)$, $1.988\,(24.84\%)$, $0.873\,(10.92\%)$, $0.610, 0.508, 0.321, 0.258, 0.170$. How many components do you keep, and how do you read the variable circles?
+(b) A 9-variable European protein dataset gives eigenvalues: $4.006\,(44.52\%)$, $1.635\,(18.17\%)$, $1.128\,(12.53\%)$, $0.955\,(10.61\%)$, $\dots$ How many components do you extract?
+
+\textbf{Answer:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item (a) Keep \textbf{2 components} (Kaiser rule $\lambda > 1$: $3.273$ and $1.988$), explaining $40.91 + 24.84 = \mathbf{65.75\%}$ of variance. On the Dim~1--Dim~2 variable circle, digital/online items (online boarding, online support, ease of booking) cluster together on one side while in-flight physical items (cleanliness, baggage, leg room, on-board service) cluster together on the other; Dim~1 measures overall satisfaction and Dim~2 separates online vs.\ physical service.
+  \item (b) Keep \textbf{3 components} ($\lambda > 1$: $4.006, 1.635, 1.128$), explaining $\mathbf{75.22\%}$ cumulative variance. Variables pointing along the same axis represent correlated diets (e.g., meat/eggs/milk vs.\ cereals/nuts); countries positioned near an arrow consume more of that food group.
+\end{itemize}
+
+\subsection*{Q17. DOE: \texorpdfstring{$2^3$}{2-3} Yield Model \& \texorpdfstring{$2^{4-1}$}{2-4-1} Fractional Factorial (2025)}
+\textbf{Question:} (a) Chemical yield is $Y = 50 + 10A + 8B + 5C - 2AB + 3AC - BC$ with $A,B,C \in \{0,1\}$. List all 8 runs, find main effects, and identify the strongest factor.
+(b) A coating process has 4 factors ($A\in\{5,6\}, B\in\{1,2\}, C\in\{1,2\}, D\in\{2,5\}$) with formula $Y = (A\cdot B\cdot C^2\cdot u)/D$. Design an experiment with at most 8 scenarios and compute main effects from the 2-replicate averages.
+
+\textbf{Answer:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item (a) Predicted yields: $(1)=50$, $a=60$, $b=58$, $ab=66$, $c=55$, $ac=68$, $bc=62$, $abc=73$.
+    Main effects (average of High minus average of Low):
+    $A = (60+66+68+73 - 50-58-55-62)/4 = \mathbf{+10.50}$;
+    $B = \mathbf{+6.50}$; $C = \mathbf{+6.00}$.
+    \textbf{Temperature ($A$)} has the strongest positive impact.
+  \item (b) Use a $2^{4-1}$ fractional factorial with generator $D = A\cdot B\cdot C$ (8 scenarios, Resolution~IV):
+    \begin{center}
+    \footnotesize
+    \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Run} & $A,B,C,D$ & $u_1, u_2$ & $r_1$ & $r_2$ & \textbf{Mean $\bar{Y}$} \\
+    \midrule
+    E1 & $-,-,-,-$ & $0.93, 0.47$ & $2.325$ & $1.175$ & $1.750$ \\
+    E2 & $-,-,+,+$ & $0.34, 0.84$ & $1.360$ & $3.360$ & $2.360$ \\
+    E3 & $-,+,-,+$ & $0.01, 0.68$ & $0.020$ & $1.360$ & $0.690$ \\
+    E4 & $-,+,+,-$ & $0.65, 0.59$ & $13.000$ & $11.800$ & $12.400$ \\
+    E5 & $+,-,-,+$ & $0.01, 0.25$ & $0.012$ & $0.300$ & $0.156$ \\
+    E6 & $+,-,+,-$ & $0.60, 0.99$ & $7.200$ & $11.880$ & $9.540$ \\
+    E7 & $+,+,-,-$ & $0.66, 0.48$ & $3.960$ & $2.880$ & $3.420$ \\
+    E8 & $+,+,+,+$ & $0.05, 0.19$ & $0.480$ & $1.824$ & $1.152$ \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+    Main effects ($\bar{Y}_+ - \bar{Y}_-$):
+    $A = \mathbf{-0.733}$, $B = \mathbf{+0.964}$, $C = \mathbf{+4.859}$, $D = \mathbf{-5.688}$.
+    Concentration ($D$, negative) and Time ($C$, positive) dominate the coating output.
+\end{itemize}
+
+\subsection*{Q18. Activity Scanning Trace by Hand (June 2025)}
+\textbf{Question:} A shop open 8~am--10~pm (FIFO single server) receives: E1 (arr $1$, srv $1$), E2 ($1.5, 2$), E3 ($2, 3$), E4 ($2.5, 1$), E5 ($5, 2$). Trace Activity Scanning with $\Delta t = 1$ and \textbf{priority for arrivals}. Is it terminating or non-terminating?
+
+\textbf{Answer:}
+\begin{center}
+\footnotesize\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}cllcccc@{}}
+\toprule
+\textbf{Tick} & \textbf{Event} & \textbf{Elem} & \textbf{Next Arr} & \textbf{Next Exit} & \textbf{Srv} & \textbf{Q} \\
+\midrule
+$0$ & Init & -- & $1.0$ & -- & $0$ & $0$ \\
+$1$ & Arr + Start & E1 & $1.5$ & $2.0$ & $1$ & $0$ \\
+$2$ & Arrival (prio) & E2 & $2.0$ & $2.0$ & $1$ & $1$ \\
+$2$ & Arrival (prio) & E3 & $2.5$ & $2.0$ & $1$ & $2$ \\
+$2$ & Exit + Start & E2 & $2.5$ & $4.0$ & $1$ & $1$ \\
+$3$ & Arrival & E4 & $5.0$ & $4.0$ & $1$ & $2$ \\
+$4$ & Exit + Start & E3 & $5.0$ & $7.0$ & $1$ & $1$ \\
+$5$ & Arrival & E5 & -- & $7.0$ & $1$ & $2$ \\
+$7$ & Exit + Start & E4 & -- & $8.0$ & $1$ & $1$ \\
+$8$ & Exit + Start & E5 & -- & $10.0$ & $1$ & $0$ \\
+$10$ & Exit & -- & -- & -- & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{System type:} \textbf{Terminating} (fixed daily hours 8~am--10~pm). Execute multiple independent replications starting from empty, each with a different random seed, and average performance metrics across replications.
+
+\subsection*{Q19. Event Scheduling Trace: Batch Arrivals \& Maintenance (Jan 2025)}
+\textbf{Question:} Single server with constant service time $= 1$/element. Batches arrive every 2 units: $t=2\,(3)$, $4\,(2)$, $6\,(4)$, $8\,(1)$, $10\,(5)$. Scheduled maintenance stops service from $t=10$ to $t=12$. Trace through $t=14$ and identify bottlenecks.
+
+\textbf{Answer:}
+\begin{center}
+\footnotesize\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+\textbf{Time} & \textbf{Event} & \textbf{Batch} & \textbf{Queue} & \textbf{Server} \\
+\midrule
+$2$ & Arrival / Start & $3$ & $3 \to 2$ & Busy \\
+$3$ & End / Start & -- & $2 \to 1$ & Busy \\
+$4$ & End / Start, then Arr & $2$ & $0 \to 2$ & Busy \\
+$5$ & End / Start & -- & $2 \to 1$ & Busy \\
+$6$ & End / Start, then Arr & $4$ & $0 \to 4$ & Busy \\
+$7$ & End / Start & -- & $4 \to 3$ & Busy \\
+$8$ & End / Start, then Arr & $1$ & $2 \to 3$ & Busy \\
+$9$ & End / Start & -- & $3 \to 2$ & Busy \\
+$10$ & End, \textbf{Maint.\ Start}, Arr & $5$ & $2 \to 7$ & Maintenance \\
+$12$ & \textbf{Maint.\ End} / Start & -- & $7 \to 6$ & Busy \\
+$13$ & End / Start & -- & $6 \to 5$ & Busy \\
+$14$ & End / Start & -- & $5 \to 4$ & Busy \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Bottleneck analysis:} Average arrival load is $15/10 = 1.5$ items/unit, exceeding single-server capacity ($1.0$ item/unit). The queue grows sharply and spikes to $7$ during maintenance ($t=10$--$12$). Adding a second server or shortening maintenance fixes the backlog.
+
+\subsection*{Q20. Quick Past-Exam Checks (2021--2022)}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+  \item \textbf{Valid PMF (2021):} Check (i) all values $\ge 0$ and (ii) sum $= 1$. So $f(x)=0.25$ on $\{9,10,11,12\}$ is \textbf{valid}; $f(x)=(3-x)/2$ on $\{1,2,3,4\}$ fails (gives $-0.5$); $f(x)=(x^2+x+1)/25$ on $\{0,1,2,3\}$ fails (sums to $0.96$).
+  \item \textbf{Binomial ``at least one'' (2022):} A toy appears in $p=1/6$ of cereal boxes. In $n=20$ boxes, $P(\text{at least }1) = 1 - P(0) = 1 - (5/6)^{20} = 1 - 0.0261 = \mathbf{0.9739}$ ($97.4\%$).
+  \item \textbf{Funnel residual plot (2021):} A scatter fanning outward as $X$ increases indicates \textbf{heteroscedasticity} (non-constant variance), violating the linear regression assumption.
+  \item \textbf{$2^4$ main effect of $B$ (2021):} With 16 unreplicated runs in standard Yates order, sum all 8 runs where $B$ is High ($625$), subtract all 8 runs where $B$ is Low ($482$), and divide by $8$: $(625 - 482)/8 = \mathbf{+17.875}$.
 \end{itemize}

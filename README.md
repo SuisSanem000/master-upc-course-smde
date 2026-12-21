@@ -18,6 +18,7 @@ Use these prompts when starting or closing a chat in Google Antigravity IDE:
 
 ## Latest Updates
 
+- **2026-12-21**: Audited all 5 past final exams (`2020-01` to `2025-06`) in `resources/final-exams/`, saved [exam-audit-report.md](projects/2-final-exam-preparation/exam-audit-report.md), closed all 7 gaps, and regenerated all 4 PDFs (`SMDE - kindle.pdf` / `SMDE - pc.pdf`, 27p each; `SMDE - original - kindle.pdf` / `SMDE - original.pdf`, 26p each). Logged in [2026-12-21/1.md](ai-assistant/logs/2026-12-21/1.md).
 - **2026-12-20**: Renamed summary guides to `SMDE - kindle.pdf` and `SMDE - pc.pdf`, and generated rewritten in-scope original slide material PDFs `SMDE - original.pdf` (PC A4) and `SMDE - original - kindle.pdf` (Kindle A5) — 26 pages each with identical page numbering and 56 clickable TOC links. Logged in [9.md](ai-assistant/logs/2026-12-20/9.md).
 - **2026-12-20**: Updated all workspace and log links after project folders were renamed (`homework-1-q1-q3` → `1-homework`, `final-exam-project` → `2-final-exam-preparation`). Logged in [8.md](ai-assistant/logs/2026-12-20/8.md).
 - **2026-12-20**: Built SMDE Final Exam Study Guides v1 in [projects/2-final-exam-preparation/](projects/2-final-exam-preparation/README.md) (`SMDE_Final_Exam_Guide_Kindle.pdf` A5 grayscale and `SMDE_Final_Exam_Guide_Mac.pdf` A4 color) — both 22 pages with identical page numbering, equal weight, grading overview, 5-day study plan, zero code, 13 copied slide decks, and 4 official exercise sheets. Logged in [5.md](ai-assistant/logs/2026-12-20/5.md).
@@ -42,6 +43,10 @@ This workspace organizes coursework, documentation, and project deliverables for
 - `resources/`: **Read-only** original course materials, datasets, assignment prompts, and historical backups.
 
 ## Activity Log
+
+### 2026-12-21
+
+- Audited all 5 past final exams (`resources/final-exams/`), copied them to `projects/2-final-exam-preparation/past-tests/`, saved [exam-audit-report.md](projects/2-final-exam-preparation/exam-audit-report.md), and regenerated all 4 study PDFs with verified 0 text diffs per pair and working TOC links. Logged in [1.md](ai-assistant/logs/2026-12-21/1.md).
 
 ### 2026-12-20
 

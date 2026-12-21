@@ -11,18 +11,18 @@
 
 ## Project Overview
 
-- **Last cutoff date**: `2026-12-20`
-- **Target**: Agile ~70% exam score with equal weight (50% Statistics / 50% Simulation & DOE).
+- **Last cutoff date**: `2026-12-21`
+- **Target**: Agile ~70% exam score with equal weight (50% Statistics / 50% Simulation & DOE), benchmarked directly against all **5 past final exams (2020–2025)**.
 - **Format**: Theory and output interpretation only (no R or aGPSS code). Includes a short grading overview and 5-day (10-hour) study plan at the front.
-- **Page parity**: Both PDFs have **22 pages** with **identical page numbering** (page *N* on Kindle matches page *N* on Mac).
-- **Language**: Plain B2-level English with 7 parenthetical synonyms total (within the 10-word cap).
+- **Page parity**: Every Kindle/PC pair has **identical content and page numbering** (page *N* on Kindle matches page *N* on PC).
+- **Audit report**: See [exam-audit-report.md](exam-audit-report.md) for the full Phase 1–3 analysis.
 
 ## Generated Deliverables
 
-- **Summary Study Guides (22 pages each, identical page numbering, 38 clickable TOC links)**:
+- **Summary Study Guides (27 pages each, identical page numbering, 41 clickable TOC links)**:
   - [SMDE - kindle.pdf](SMDE%20-%20kindle.pdf): A5 (`148mm × 210mm`), single-column, grayscale.
   - [SMDE - pc.pdf](SMDE%20-%20pc.pdf): A4 desktop size, color palette, identical text per page to Kindle.
-- **Rewritten Original Slide Material — In-Scope Chapters Only (26 pages each, identical page numbering, 56 clickable TOC links)**:
+- **Rewritten Original Slide Material — In-Scope Chapters Only (26 pages each, identical page numbering, 57 clickable TOC links)**:
   - [SMDE - original - kindle.pdf](SMDE%20-%20original%20-%20kindle.pdf): A5 (`148mm × 210mm`), single-column, grayscale.
   - [SMDE - original.pdf](SMDE%20-%20original.pdf): A4 desktop size, color palette, identical text per page to Kindle.
 - Source files stored under `work/` (`content.tex`, `kindle.tex`, `mac_a5.tex`, `original_content.tex`, `original_kindle.tex`, `original_pc_a5.tex`, and `scale_to_a4.py`).
@@ -47,22 +47,37 @@ All in-scope slide decks are copied into `slides/` (originals in `resources/` re
   - `Simple_Linear_Regression_SMDE_Fall26.pdf` (70p)
   - `PCA_SMDE_Fall2026.pdf` (54p)
 
-## Covered Exercise Sheets (4 PDFs)
+## Covered Past Exams & Exercise Sheets (9 PDFs)
 
-Copied into `past-tests/`:
+Copied into `past-tests/` (originals in `resources/` remain untouched):
 
-- `EXERCISES_PROBABILITY_DISTRIBUTIONS.pdf`
-- `SMDE_Exercices_by_hand_ANOVA.pdf`
-- `exercises_ttest_Anova.pdf`
-- `SMDE_Hand_on_exercises_Linear_Regression.pdf`
+- **Past Final Exams (5 PDFs, 2020–2025)**:
+  - `SMDE_2020-01_final_exam.pdf`
+  - `SMDE_2021-01_final_exam.pdf`
+  - `SMDE_2022-01_final_exam.pdf`
+  - `SMDE_2025-01_final_exam.pdf`
+  - `SMDE_2025-06_final_exam.pdf`
+- **Official Course Exercise Sheets (4 PDFs)**:
+  - `EXERCISES_PROBABILITY_DISTRIBUTIONS.pdf`
+  - `SMDE_Exercices_by_hand_ANOVA.pdf`
+  - `exercises_ttest_Anova.pdf`
+  - `SMDE_Hand_on_exercises_Linear_Regression.pdf`
 
 ## Excluded Items and Incremental Update Notes
 
-- **Past exams**: Zero past exam papers exist in the workspace as of `2026-12-20`. When past exams are added later, run an incremental update to filter them against current slides and integrate matching questions into Part 2.
+- **Past exams**: All 5 past final exams from `resources/final-exams/` (2020–2025) are now copied to `past-tests/` and fully integrated into both PDF pairs (see [exam-audit-report.md](exam-audit-report.md)).
 - **Excluded as low-yield**: Long mathematical proofs, MANOVA details, Plackett–Burman/Taguchi/response-surface calculus, R index plots, software setup guides, and the two research papers (`1-s2.0-S1474034625008638-main_(1).pdf`, `mathematics-11-00845.pdf`).
 - **Duplicates resolved**: Folders `16`–`19` were MD5 duplicates of `20`–`23` (`08-11-2026`); only the latest versions were used.
 
 ## Update Log
+
+### 2026-12-21 (Past Final Exams Audit & Full Regeneration)
+
+- Analyzed all 5 past final exams (`2020-01`, `2021-01`, `2022-01`, `2025-01`, `2025-06`) from `resources/final-exams/` and copied them to `past-tests/`.
+- Documented 7 high-impact gaps in [exam-audit-report.md](exam-audit-report.md) and closed all 7 across both PDF pairs.
+- Updated `SMDE - kindle.pdf` & `SMDE - pc.pdf` (now **27 pages**, 41 clickable TOC links) with conditional probabilities, 95% CI group comparisons, R ANOVA diagnostic reading, PCA variable/individual plot interpretation, terminating vs. non-terminating systems, hand-simulation trace rules, $2^{4-1}$ fractional factorial construction, and **Section C: Worked Past Final Exam Problems (Q14–Q20)**.
+- Updated `SMDE - original - kindle.pdf` & `SMDE - original.pdf` (now **26 pages**, 57 clickable TOC links) with the same 7 exam-critical concepts in textbook depth.
+- Verified 0 page-by-page text diffs and 0 non-grayscale RGB operators on both pairs.
 
 ### 2026-12-20 (Renamed PDFs & Built In-Scope Original Material Editions)
 
