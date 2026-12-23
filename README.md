@@ -25,6 +25,7 @@ Use these prompts when starting or closing a chat in Google Antigravity IDE:
 
 ## Latest Updates
 
+- **2026-12-23**: Saved end-of-chat hand-off checkpoint in [2026-12-23/27.md](ai-assistant/logs/2026-12-23/27.md) and synced [LATEST_CHECKPOINT.md](ai-assistant/doc/LATEST_CHECKPOINT.md) and [PROJECT_STATE.md](ai-assistant/doc/PROJECT_STATE.md). Both repos pulled (`SMDE-Labs` `9c23706`, `GPSS-simulator` `c0bcb59`), cheat-sheet audit completed (no permission found), `3-q4` & `4-final-project` READMEs simplified, `resources/` Git rule fixed, and local `GPSS-simulator` Python interpreter set via `--skip-worktree`.
 - **2026-12-23**: Split `3-Final Project` into two completely separate folders: [projects/3-q4/](projects/3-q4/README.md) (Q4 PCA, Tosia, due Jan 3, 2027) and [projects/4-final-project/](projects/4-final-project/README.md) (Practical 2 / GPSS Simulator, Simin's Part 3, due Jan 18, 2027), with matching read-only reference copies in `resources/3-q4/` and `resources/4-final-project/`. Logged in [2026-12-23/15.md](ai-assistant/logs/2026-12-23/15.md).
 - **2026-12-23**: Reviewed WhatsApp history (`2026-11-19` to `2026-12-21`) and organized the Final Project folders and reference copies. Logged in [2026-12-23/14.md](ai-assistant/logs/2026-12-23/14.md).
 - **2026-12-23**: Saved end-of-chat hand-off checkpoint in [2026-12-23/3.md](ai-assistant/logs/2026-12-23/3.md) and synced [LATEST_CHECKPOINT.md](ai-assistant/doc/LATEST_CHECKPOINT.md) and [PROJECT_STATE.md](ai-assistant/doc/PROJECT_STATE.md) with the Jan 3, 2027 Q4 PCA deadline and next actions.
@@ -58,7 +59,14 @@ This workspace organizes coursework, documentation, and project deliverables for
 
 ### 2026-12-23
 
-- Saved end-of-chat hand-off summary in [3.md](ai-assistant/logs/2026-12-23/3.md) and refreshed [LATEST_CHECKPOINT.md](ai-assistant/doc/LATEST_CHECKPOINT.md) and [PROJECT_STATE.md](ai-assistant/doc/PROJECT_STATE.md) with today's status and next actions (including Q4 PCA due Jan 3, 2027).
+- Saved end-of-chat hand-off in [27.md](ai-assistant/logs/2026-12-23/27.md) and synced [LATEST_CHECKPOINT.md](ai-assistant/doc/LATEST_CHECKPOINT.md) & [PROJECT_STATE.md](ai-assistant/doc/PROJECT_STATE.md).
+- Drafted short, non-technical combined WhatsApp message after checking pulled `SMDE-Labs` (`9c23706`) & `GPSS-simulator` (`c0bcb59`) in [25.md](ai-assistant/logs/2026-12-23/25.md)–[26.md](ai-assistant/logs/2026-12-23/26.md), and simplified `projects/3-q4/README.md` & `projects/4-final-project/README.md` ([23.md](ai-assistant/logs/2026-12-23/23.md)).
+- Audited `resources/` for exam cheat-sheet rules ([22.md](ai-assistant/logs/2026-12-23/22.md)): no official permission found; study guides kept untouched.
+- Fixed `resources/` Git rule in [RULES.md](ai-assistant/doc/RULES.md) & [AGENTS.md](AGENTS.md) so non-repo files in `resources/` are committed locally while nested `.git` repos remain ignored ([20.md](ai-assistant/logs/2026-12-23/20.md)–[21.md](ai-assistant/logs/2026-12-23/21.md)).
+- Split `projects/` and `resources/` into separate `3-q4/` (7 defining files) and `4-final-project/` (12 defining files) with zero repo copies ([14.md](ai-assistant/logs/2026-12-23/14.md)–[18.md](ai-assistant/logs/2026-12-23/18.md)).
+- Fixed `GPSS-simulator` Python interpreter locally using `--skip-worktree` (`/usr/bin/python3`) without touching global IDE settings or team Git ([6.md](ai-assistant/logs/2026-12-23/6.md), [9.md](ai-assistant/logs/2026-12-23/9.md)–[10.md](ai-assistant/logs/2026-12-23/10.md)).
+- Identified `jayblack388.markdown-copy-button` as the already-installed Markdown Copy Button extension ([7.md](ai-assistant/logs/2026-12-23/7.md)).
+- Saved earlier hand-off summary in [3.md](ai-assistant/logs/2026-12-23/3.md).
 - Added multi-root [SMDE.code-workspace](SMDE.code-workspace) (`GPSS-simulator`, `SMDE-Labs`), updated `.gitignore` to ignore `resources/SMDE-github-repositories/`, added reusable [add-rule-task.md](ai-assistant/doc/temp-prompts/add-rule-task.md), and updated [RULES.md](ai-assistant/doc/RULES.md) & [AGENTS.md](AGENTS.md) with zero rule loss and the active GitHub-repo override inside `resources/`. Logged in [2.md](ai-assistant/logs/2026-12-23/2.md).
 - Explained the add-rule workflow and `git add` rule in [1.md](ai-assistant/logs/2026-12-23/1.md).
 
