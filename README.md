@@ -25,6 +25,7 @@ Use these prompts when starting or closing a chat in Google Antigravity IDE:
 
 ## Latest Updates
 
+- **2026-12-23**: Saved end-of-chat hand-off checkpoint in [2026-12-23/3.md](ai-assistant/logs/2026-12-23/3.md) and synced [LATEST_CHECKPOINT.md](ai-assistant/doc/LATEST_CHECKPOINT.md) and [PROJECT_STATE.md](ai-assistant/doc/PROJECT_STATE.md) with the Jan 3, 2027 Q4 PCA deadline and next actions.
 - **2026-12-23**: Added [SMDE.code-workspace](SMDE.code-workspace) with `GPSS-simulator` and `SMDE-Labs`, added reusable [add-rule-task.md](ai-assistant/doc/temp-prompts/add-rule-task.md), updated [RULES.md](ai-assistant/doc/RULES.md), [AGENTS.md](AGENTS.md), and `.gitignore` with multi-root sync, rolling log/Q&A hooks, and the active GitHub-repo override inside `resources/`. Logged in [2026-12-23/2.md](ai-assistant/logs/2026-12-23/2.md).
 
 - **2026-12-21**: Audited all 5 past final exams (`2020-01` to `2025-06`) in `resources/final-exams/`, saved [exam-audit-report.md](projects/2-final-exam-preparation/exam-audit-report.md), closed all 7 gaps, and regenerated all 4 PDFs (`SMDE - kindle.pdf` / `SMDE - pc.pdf`, 27p each; `SMDE - original - kindle.pdf` / `SMDE - original.pdf`, 26p each). Logged in [2026-12-21/1.md](ai-assistant/logs/2026-12-21/1.md).
@@ -55,6 +56,7 @@ This workspace organizes coursework, documentation, and project deliverables for
 
 ### 2026-12-23
 
+- Saved end-of-chat hand-off summary in [3.md](ai-assistant/logs/2026-12-23/3.md) and refreshed [LATEST_CHECKPOINT.md](ai-assistant/doc/LATEST_CHECKPOINT.md) and [PROJECT_STATE.md](ai-assistant/doc/PROJECT_STATE.md) with today's status and next actions (including Q4 PCA due Jan 3, 2027).
 - Added multi-root [SMDE.code-workspace](SMDE.code-workspace) (`GPSS-simulator`, `SMDE-Labs`), updated `.gitignore` to ignore `resources/SMDE-github-repositories/`, added reusable [add-rule-task.md](ai-assistant/doc/temp-prompts/add-rule-task.md), and updated [RULES.md](ai-assistant/doc/RULES.md) & [AGENTS.md](AGENTS.md) with zero rule loss and the active GitHub-repo override inside `resources/`. Logged in [2.md](ai-assistant/logs/2026-12-23/2.md).
 - Explained the add-rule workflow and `git add` rule in [1.md](ai-assistant/logs/2026-12-23/1.md).
 

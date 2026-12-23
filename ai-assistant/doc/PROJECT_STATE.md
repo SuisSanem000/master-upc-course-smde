@@ -21,7 +21,7 @@
 | Project / Milestone | Folder | Deadline | Status | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Homework Assignment 1 (Q1–Q3) | [projects/1-homework/](../../projects/1-homework/README.md) | Nov 19, 2026 | Completed / Archived | Simin handled `report/sections/q2.tex`. Nov 18 verification reported 0 LaTeX errors and an 11-page main body. Legacy guides moved from root `doc/`. |
-| Assignment 1 — Question 4 (PCA Report) | Not created yet | Dec 2026 (exact day TBD) | Prompt added / Ready | Prompt and PCA lab added in `resources/course materials/26-...` to `28-...` (commit `7594874`). Ready to create `projects/homework-1-q4-pca/`. |
+| Assignment 1 — Question 4 (PCA Report) | Not created yet | Jan 3, 2027 | Prompt added / Ready | Prompt and PCA lab added in `resources/course materials/26-...` to `28-...` (commit `7594874`). Max 6-page PDF report + R script + dataset. |
 | Simulation Practicals (aGPSS) | Not created yet | Check Racó Practicals | Upcoming / In progress | Session 10 practical materials and aGPSS installers are in `resources/course materials/10-19102026First practical/`. |
 | Design of Experiments (DOE) | Reference only | TBD | Reference added | Slides `SMDE_-_(US)_Design_of_experiments_v1.pdf` exist in `resources/course materials/24-19112026Session DOE/`. |
 | Final Exam (20%) | [projects/2-final-exam-preparation/](../../projects/2-final-exam-preparation/README.md) | Jan 2027 | All 4 PDFs Updated (2020–2025 Past Exams Integrated) | Summary guides: `SMDE - kindle.pdf` & `SMDE - pc.pdf` (27p, Q1–Q20). Original material: `SMDE - original - kindle.pdf` & `SMDE - original.pdf` (26p). 5 past final exams audited & copied to `past-tests/`; see `exam-audit-report.md`. |
