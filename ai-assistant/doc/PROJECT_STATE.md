@@ -36,6 +36,7 @@ All original inputs remain untouched under `resources/`:
 
 ## Readiness Notes
 
-- The root workspace strictly matches the native Antigravity IDE layout (`AGENTS.md`, `README.md`, `ai-assistant/doc/`, `ai-assistant/logs/`, `projects/`, `resources/`).
-- Global rules, environment paths, and reference docs are stored in `ai-assistant/doc/`, and historical logs (`2026-12-06`, `2026-12-07`, and `2026-12-20`) are stored in `ai-assistant/logs/`.
+- The root workspace strictly matches the native Antigravity IDE layout (`AGENTS.md`, `README.md`, `SMDE.code-workspace`, `ai-assistant/doc/`, `ai-assistant/logs/`, `projects/`, `resources/`).
+- Active working Git repositories inside `resources/SMDE-github-repositories/` (`GPSS-simulator` and `SMDE-Labs`) are wired into `SMDE.code-workspace` and excluded from the parent repo via `.gitignore`.
+- Global rules, environment paths, reusable prompts (`temp-prompts/add-rule-task.md`), and reference docs are stored in `ai-assistant/doc/`, and historical logs are stored in `ai-assistant/logs/`.
 - Ready to create a dedicated `projects/<project-name>/` workspace as soon as the user assigns the next task.

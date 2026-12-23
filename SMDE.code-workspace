@@ -1,0 +1,30 @@
+{
+  "folders": [
+    {
+      "name": "SMDE",
+      "path": "."
+    },
+    {
+      "name": "GPSS-simulator",
+      "path": "resources/SMDE-github-repositories/GPSS-simulator"
+    },
+    {
+      "name": "SMDE-Labs",
+      "path": "resources/SMDE-github-repositories/SMDE-Labs"
+    }
+  ],
+  "settings": {
+    "git.autoRepositoryDetection": true,
+    "git.detectSubmodules": true,
+    "git.detectWorktrees": true,
+    "git.openRepositoryInParentFolders": "always",
+    "git.repositoryScanMaxDepth": 5,
+    "git.ignoredRepositories": [],
+    "git.scanRepositories": [
+      "/Users/siminshoeibizadeh/My Drive (simin221992@gmail.com)/uni/sem1/uni projects/sem1/courses/SMDE/resources/SMDE-github-repositories/GPSS-simulator",
+      "/Users/siminshoeibizadeh/My Drive (simin221992@gmail.com)/uni/sem1/uni projects/sem1/courses/SMDE/resources/SMDE-github-repositories/SMDE-Labs"
+    ],
+    "scm.alwaysShowRepositories": true,
+    "scm.repositories.visible": 10
+  }
+}

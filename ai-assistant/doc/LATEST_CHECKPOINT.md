@@ -5,13 +5,13 @@
 - [Workspace and Git Status](#workspace-and-git-status)
 - [Next Actions](#next-actions)
 
-# Latest Checkpoint (2026-12-21)
+# Latest Checkpoint (2026-12-23)
 
 ## Current Status Summary
 
-- **Date**: December 21, 2026
-- **Active Phase**: Audited all 5 past final exams (2020–2025) from `resources/final-exams/` and regenerated all 4 SMDE study PDFs in `projects/2-final-exam-preparation/`.
-- **Details**: Summary guides (`SMDE - kindle.pdf` / `SMDE - pc.pdf`, 27p each, 41 TOC links) now include Section C (Q14–Q20 worked past-exam solutions). Original material (`SMDE - original - kindle.pdf` / `SMDE - original.pdf`, 26p each, 57 TOC links) updated with all 7 exam-critical additions. Verified 0 text diffs per pair and 0 non-grayscale RGB operators on both Kindle editions. `resources/` and `projects/1-homework/` remain untouched.
+- **Date**: December 23, 2026
+- **Active Phase**: Harness rules updated with zero rule loss, multi-root `SMDE.code-workspace` created (`GPSS-simulator` and `SMDE-Labs`), reusable `add-rule-task.md` added, and GitHub-repo override recorded (`resources/SMDE-github-repositories/` repos are active working repos).
+- **Details**: Confirmed 0 nested `.git` folders outside `resources/` and 0 files from `resources/SMDE-github-repositories/` tracked by the parent repo. Study PDFs in `projects/2-final-exam-preparation/` remain ready (`SMDE - kindle.pdf` / `SMDE - pc.pdf` 27p; `SMDE - original - kindle.pdf` / `SMDE - original.pdf` 26p).
 
 ## Course Milestones
 
@@ -24,7 +24,7 @@
 
 ## Workspace and Git Status
 
-- **Top-Level Structure**: `AGENTS.md`, `README.md`, `ai-assistant/` (`doc/` and `logs/`), `projects/`, `resources/`.
+- **Top-Level Structure**: `AGENTS.md`, `README.md`, `SMDE.code-workspace`, `ai-assistant/` (`doc/` and `logs/`), `projects/`, `resources/`.
 - **Git Branch**: `main` (tracking local commits only; never pushed to `origin` unless explicitly instructed).
 - **Environment**: `git`, `R`, `Rscript`, `python3`, `pdflatex`, and `xelatex` verified on macOS (`zsh`).
 

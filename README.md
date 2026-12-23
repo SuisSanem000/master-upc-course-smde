@@ -1,6 +1,7 @@
 ## Table of Contents
 
 - [Chat Pick-Up and Hand-Off Prompts](#chat-pick-up--hand-off-prompts)
+- [How to Use Rules and Tasks](#how-to-use-rules-and-tasks)
 - [Latest Updates](#latest-updates)
 - [Workspace Overview](#workspace-overview)
 - [Activity Log](#activity-log)
@@ -16,7 +17,15 @@ Use these prompts when starting or closing a chat in Google Antigravity IDE:
 - **Hand-Off Prompt (End of Chat)**:
   > Update `ai-assistant/doc/LATEST_CHECKPOINT.md`, `ai-assistant/doc/PROJECT_STATE.md`, and root `README.md` with today's status and next actions. Save a concise hand-off summary in the next sequential `ai-assistant/logs/YYYY-MM-DD/<n>.md` file, commit locally without pushing, and reply ONLY with the link to that log file.
 
+## How to Use Rules and Tasks
+
+- **Open the Multi-Root Workspace**: Always open [SMDE.code-workspace](SMDE.code-workspace) (`File -> Open Workspace from File...`) instead of just the plain root folder so nested Git repositories inside `resources/` (`GPSS-simulator` and `SMDE-Labs`) appear as sibling folders with their own Source Control / Git panels.
+- **Always-On Rules**: [AGENTS.md](AGENTS.md) automatically inlines [RULES.md](ai-assistant/doc/RULES.md) on every new chat.
+- **Add or Update a Rule**: Copy the reusable prompt in [add-rule-task.md](ai-assistant/doc/temp-prompts/add-rule-task.md) so new rules are added with zero rule loss.
+
 ## Latest Updates
+
+- **2026-12-23**: Added [SMDE.code-workspace](SMDE.code-workspace) with `GPSS-simulator` and `SMDE-Labs`, added reusable [add-rule-task.md](ai-assistant/doc/temp-prompts/add-rule-task.md), updated [RULES.md](ai-assistant/doc/RULES.md), [AGENTS.md](AGENTS.md), and `.gitignore` with multi-root sync, rolling log/Q&A hooks, and the active GitHub-repo override inside `resources/`. Logged in [2026-12-23/2.md](ai-assistant/logs/2026-12-23/2.md).
 
 - **2026-12-21**: Audited all 5 past final exams (`2020-01` to `2025-06`) in `resources/final-exams/`, saved [exam-audit-report.md](projects/2-final-exam-preparation/exam-audit-report.md), closed all 7 gaps, and regenerated all 4 PDFs (`SMDE - kindle.pdf` / `SMDE - pc.pdf`, 27p each; `SMDE - original - kindle.pdf` / `SMDE - original.pdf`, 26p each). Logged in [2026-12-21/1.md](ai-assistant/logs/2026-12-21/1.md).
 - **2026-12-20**: Renamed summary guides to `SMDE - kindle.pdf` and `SMDE - pc.pdf`, and generated rewritten in-scope original slide material PDFs `SMDE - original.pdf` (PC A4) and `SMDE - original - kindle.pdf` (Kindle A5) — 26 pages each with identical page numbering and 56 clickable TOC links. Logged in [9.md](ai-assistant/logs/2026-12-20/9.md).
@@ -43,6 +52,11 @@ This workspace organizes coursework, documentation, and project deliverables for
 - `resources/`: **Read-only** original course materials, datasets, assignment prompts, and historical backups.
 
 ## Activity Log
+
+### 2026-12-23
+
+- Added multi-root [SMDE.code-workspace](SMDE.code-workspace) (`GPSS-simulator`, `SMDE-Labs`), updated `.gitignore` to ignore `resources/SMDE-github-repositories/`, added reusable [add-rule-task.md](ai-assistant/doc/temp-prompts/add-rule-task.md), and updated [RULES.md](ai-assistant/doc/RULES.md) & [AGENTS.md](AGENTS.md) with zero rule loss and the active GitHub-repo override inside `resources/`. Logged in [2.md](ai-assistant/logs/2026-12-23/2.md).
+- Explained the add-rule workflow and `git add` rule in [1.md](ai-assistant/logs/2026-12-23/1.md).
 
 ### 2026-12-21
 
