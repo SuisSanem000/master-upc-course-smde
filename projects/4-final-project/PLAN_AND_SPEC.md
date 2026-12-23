@@ -1,21 +1,23 @@
 ## Table of Contents
 
-- [Summary of Remaining Deliverables](#summary-of-remaining-deliverables)
-- [Part 3 Breakdown (Simin's Scope in Practical 2)](#part-3-breakdown-simins-scope-in-practical-2)
+- [Project Summary](#project-summary)
+- [Part 3 Breakdown (Simin's Scope)](#part-3-breakdown-simins-scope)
 - [Next Steps](#next-steps)
 
-# Plan and Specification — 3-Final Project
+# Plan and Specification — 4-final-project
 
-## Summary of Remaining Deliverables
+## Project Summary
 
-| Deliverable | Folder | Deadline | Owner |
+| Part | Topic | Owner | Deadline |
 | :--- | :--- | :--- | :--- |
-| Practical 1 — Q4 (PCA Report, max 6p PDF + R script + dataset) | [Q4-PCA/](Q4-PCA/README.md) | **January 3, 2027** | **Tosia** (Q4a & Q4b) |
-| Practical 2 — Final Project (GPSS Simulator, Labs 01–05) | [Final-Project-GPSS/](Final-Project-GPSS/README.md) | **January 18, 2027** | **Xiang**: Parts 1, 2, 4, 5 / **Simin**: **Part 3** |
+| Part 1 | LCG code + report | **Xiang (XF)** | January 18, 2027 |
+| Part 2 | GPSS engine | **Xiang (XF)** | January 18, 2027 |
+| **Part 3** | **Event Scheduling + M/M/1 & M/M/1/K validation (code + report)** | **Simin (open `? / ?`)** | **January 18, 2027** |
+| Parts 4 & 5 | Initial & Refined DoE | **Xiang (XF)** | January 18, 2027 |
 
-## Part 3 Breakdown (Simin's Scope in Practical 2)
+## Part 3 Breakdown (Simin's Scope)
 
-From [Second_practical.pdf](Final-Project-GPSS/work/reference/Second_practical.pdf) (Lab Session 03) and Xiang's Dec 20–21 WhatsApp messages:
+From [Second_practical.pdf](work/reference/Second_practical.pdf) (Lab Session 03) and Xiang's Dec 20–21 WhatsApp messages:
 
 1. **Event-Scheduling Queue Simulation Engine**: Implement (or verify existing code in `GPSS-simulator`) for a queue simulation using event scheduling.
 2. **Cross-Verification vs GPSS Engine**: Run multiple replications on both engines; compare averages and confidence intervals (using the same random arrival/service-time samples if possible, or discussing random variation otherwise).
@@ -25,5 +27,5 @@ From [Second_practical.pdf](Final-Project-GPSS/work/reference/Second_practical.p
 ## Next Steps
 
 1. Confirm Part 3 ownership in the WhatsApp group.
-2. Run `git pull` in both `GPSS-simulator` and `SMDE-Labs`.
+2. Run `git pull` in `GPSS-simulator`.
 3. Inspect what Xiang has already built for Part 3 in `GPSS-simulator` before writing new code.
