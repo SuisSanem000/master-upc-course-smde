@@ -25,6 +25,7 @@ Use these prompts when starting or closing a chat in Google Antigravity IDE:
 
 ## Latest Updates
 
+- **2026-12-23**: Reviewed WhatsApp history (`2026-11-19` to `2026-12-21`) and organized [projects/3-Final Project/](projects/3-Final%20Project/README.md) (and reference copies in `resources/Final Project/`) into separate `Q4-PCA/` (Tosia, due Jan 3, 2027) and `Final-Project-GPSS/` (Simin's open task: Part 3 Event Scheduling + M/M/1 & M/M/1/K validation, due Jan 18, 2027). Logged in [2026-12-23/14.md](ai-assistant/logs/2026-12-23/14.md).
 - **2026-12-23**: Saved end-of-chat hand-off checkpoint in [2026-12-23/3.md](ai-assistant/logs/2026-12-23/3.md) and synced [LATEST_CHECKPOINT.md](ai-assistant/doc/LATEST_CHECKPOINT.md) and [PROJECT_STATE.md](ai-assistant/doc/PROJECT_STATE.md) with the Jan 3, 2027 Q4 PCA deadline and next actions.
 - **2026-12-23**: Added [SMDE.code-workspace](SMDE.code-workspace) with `GPSS-simulator` and `SMDE-Labs`, added reusable [add-rule-task.md](ai-assistant/doc/temp-prompts/add-rule-task.md), updated [RULES.md](ai-assistant/doc/RULES.md), [AGENTS.md](AGENTS.md), and `.gitignore` with multi-root sync, rolling log/Q&A hooks, and the active GitHub-repo override inside `resources/`. Logged in [2026-12-23/2.md](ai-assistant/logs/2026-12-23/2.md).
 

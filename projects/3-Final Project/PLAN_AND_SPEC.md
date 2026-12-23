@@ -1,30 +1,29 @@
 ## Table of Contents
 
-- [Project Specification Summary](#project-specification-summary)
-- [Lab Sessions Checklist](#lab-sessions-checklist)
-- [Next Planning Steps](#next-planning-steps)
+- [Summary of Remaining Deliverables](#summary-of-remaining-deliverables)
+- [Part 3 Breakdown (Simin's Scope in Practical 2)](#part-3-breakdown-simins-scope-in-practical-2)
+- [Next Steps](#next-steps)
 
 # Plan and Specification — 3-Final Project
 
-## Project Specification Summary
+## Summary of Remaining Deliverables
 
-Defined by [Second_practical.pdf](work/reference/Second_practical.pdf) (see also [report-notes.md](work/reference/report-notes.md) and [VVA.md](work/reference/VVA.md)):
+| Deliverable | Folder | Deadline | Owner |
+| :--- | :--- | :--- | :--- |
+| Practical 1 — Q4 (PCA Report, max 6p PDF + R script + dataset) | [Q4-PCA/](Q4-PCA/README.md) | **January 3, 2027** | **Tosia** (Q4a & Q4b) |
+| Practical 2 — Final Project (GPSS Simulator, Labs 01–05) | [Final-Project-GPSS/](Final-Project-GPSS/README.md) | **January 18, 2027** | **Xiang**: Parts 1, 2, 4, 5 / **Simin**: **Part 3** |
 
-- **Goal**: Build, verify, validate, and run DoE experiments on a custom GPSS simulation engine and an event-scheduling queue engine.
-- **Target delivery date**: January 18, 2027 *(per user note)*.
+## Part 3 Breakdown (Simin's Scope in Practical 2)
 
-## Lab Sessions Checklist
+From [Second_practical.pdf](Final-Project-GPSS/work/reference/Second_practical.pdf) (Lab Session 03) and Xiang's Dec 20–21 WhatsApp messages:
 
-| Lab | Topic | Reference Location in `GPSS-simulator` |
-| :--- | :--- | :--- |
-| Lab 01 | PRNG, Chi-square & spectral testing, Drunkard's Walk | `docs/lcg-validation/`, `src/` |
-| Lab 02 | GPSS Simulation Engine (CEC/FEC, core primitives, V&V) | `src/`, `models/`, `tests/`, `docs/VVA.md` |
-| Lab 03 | Event-Scheduling Cross-Verification vs GPSS & M/M/1 | `src/`, `tests/` |
-| Lab 04 | Initial $2^k$ Factorial DoE | `experiments/`, `models/` |
-| Lab 05 | Refined Fractional Factorial DoE & Replication | `experiments/`, `report/` |
+1. **Event-Scheduling Queue Simulation Engine**: Implement (or verify existing code in `GPSS-simulator`) for a queue simulation using event scheduling.
+2. **Cross-Verification vs GPSS Engine**: Run multiple replications on both engines; compare averages and confidence intervals (using the same random arrival/service-time samples if possible, or discussing random variation otherwise).
+3. **Theoretical Validation**: Compare simulation estimates against closed-form **M/M/1** and **M/M/1/K** queueing formulas.
+4. **Deliverables & Report**: Engine code, GPSS model, run instructions, verification evidence, and the short Part 3 report section with comparison tables/discussion.
 
-## Next Planning Steps
+## Next Steps
 
-1. Review current progress inside [GPSS-simulator/README.md](../../resources/SMDE-github-repositories/GPSS-simulator/README.md) and `report/`.
-2. Confirm which deliverables from Lab Sessions 01–05 still need work before **January 18, 2027**.
-3. Handle **Assignment 1 — Q4 (PCA Report, due January 3, 2027)** separately inside `SMDE-Labs` (or a dedicated Statistics folder).
+1. Confirm Part 3 ownership in the WhatsApp group.
+2. Run `git pull` in both `GPSS-simulator` and `SMDE-Labs`.
+3. Inspect what Xiang has already built for Part 3 in `GPSS-simulator` before writing new code.

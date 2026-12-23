@@ -1,51 +1,57 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [How This Relates to Other Assignments](#how-this-relates-to-other-assignments)
-- [Folder Contents](#folder-contents)
-- [Active Code Repository](#active-code-repository)
-- [Key Deadlines](#key-deadlines)
+- [Folder Structure](#folder-structure)
+- [Current Team Status (from Dec 21, 2026 WhatsApp)](#current-team-status-from-dec-21-2026-whatsapp)
+- [Simin's Tasks](#simins-tasks)
+- [Active Git Repositories](#active-git-repositories)
 
-# Final Project — Discrete Simulation (Practical 2 / GPSS Simulator)
+# 3-Final Project — Work Workspace
 
 ## Overview
 
-This project tracks the **SMDE Discrete Simulation Practical 2** (Prof. Pau Fonseca Casas — 40% of the final mark, covering Lab Sessions 01–05):
+This folder holds the **work we produce** for the two remaining deliverables, cleanly separated into two subfolders:
 
-- **Lab 01**: Random Number Generators (PRNG), Chi-square / spectral testing, and Drunkard's Walk.
-- **Lab 02**: Design, implementation, and V&V of the GPSS Simulation Engine.
-- **Lab 03**: Cross-verification with an Event-Scheduling queue simulation engine.
-- **Lab 04**: Initial $2^k$ factorial Design of Experiments (DoE).
-- **Lab 05**: Refined fractional factorial DoE and replication methodology.
+1. **[Q4-PCA/](Q4-PCA/README.md)**: Practical 1 — Question 4 (PCA Report, Statistics — due **January 3, 2027**).
+2. **[Final-Project-GPSS/](Final-Project-GPSS/README.md)**: Practical 2 — Final Project (GPSS Simulator, Discrete Simulation — due **January 18, 2027**).
 
-## How This Relates to Other Assignments
+Original read-only reference copies are organized the same way in `resources/Final Project/`:
 
-This project is **completely separate** from the Statistics First Assignment (Prof. Nihan Acar-Denizli, 40% of the final mark):
+- `resources/Final Project/Q4-PCA/`
+- `resources/Final Project/Final-Project-GPSS/`
+- `resources/Final Project/whatsapp chat history from 20261119 till 20261223.md`
 
-- **Assignment 1 (Q1–Q3)**: Completed/archived in [1-homework](../1-homework/README.md) (delivered Nov 19, 2026).
-- **Assignment 1 (Q4 — PCA Report)**: Due **January 3, 2027** (tracked in `SMDE-Labs`, using `bodyPerformance.csv` and `Lab_PCA.R`).
-- **This folder (`3-Final Project`)**: **Only** the Discrete Simulation / GPSS Simulator project (Practical 2).
+## Folder Structure
 
-## Folder Contents
+- [Q4-PCA/](Q4-PCA/README.md): Work and deliverables for Q4 (PCA).
+- [Final-Project-GPSS/](Final-Project-GPSS/README.md): Work, reference specs, and deliverables for Practical 2 (GPSS Simulator).
+- [AI_CONTEXT.md](AI_CONTEXT.md): Short context summary for AI chats.
+- [PLAN_AND_SPEC.md](PLAN_AND_SPEC.md): Scope, team split, and checklist.
 
-- [AI_CONTEXT.md](AI_CONTEXT.md): Short context summary for AI chats working on this project.
-- [PLAN_AND_SPEC.md](PLAN_AND_SPEC.md): High-level scope and deliverables from `Second_practical.pdf`.
-- `work/reference/`: Copied Final Project definition documents:
-  - [Second_practical.pdf](work/reference/Second_practical.pdf) (and `Second_practical.docx`)
-  - [report-notes.md](work/reference/report-notes.md)
-  - [VVA.md](work/reference/VVA.md)
-  - [Last session 17th december - Racó de la FIB.pdf](work/reference/Last%20session%2017th%20december%20-%20Raco%CC%81%20de%20la%20FIB.pdf)
-- `deliverable/`: Final packaged outputs when ready for submission.
+## Current Team Status (from Dec 21, 2026 WhatsApp)
 
-## Active Code Repository
+| Deliverable | Part | Owner | Status |
+| :--- | :--- | :--- | :--- |
+| **Practical 1 (Q1–Q3)** | Combined report | Team (uploaded by Xiang) | **Delivered Nov 19, 2026** |
+| **Practical 1 (Q4 — PCA)** | Q4(a) & Q4(b) | **Tosia** (Xiang reviews/template) | **In progress — due Jan 3, 2027** |
+| **Practical 2 (GPSS)** | Part 1 (LCG code + report) | **Xiang (XF)** | Assigned to XF |
+| **Practical 2 (GPSS)** | Part 2 (GPSS engine) | **Xiang (XF)** | Assigned to XF |
+| **Practical 2 (GPSS)** | **Part 3 (Event Scheduling + M/M/1 & M/M/1/K validation, code + report)** | **Simin (open `? / ?`)** | **Unclaimed — your main task** |
+| **Practical 2 (GPSS)** | Parts 4 & 5 (Initial & Refined DoE) | **Xiang (XF)** | Assigned to XF |
 
-The live Git repository for this project is:
+## Simin's Tasks
 
-- [GPSS-simulator/](../../resources/SMDE-github-repositories/GPSS-simulator/README.md) (already mounted as a sibling folder in [SMDE.code-workspace](../../SMDE.code-workspace)).
+1. **Reply in WhatsApp** to claim **Practical 2 — Part 3 (code & report)** (if you haven't already), since Tosia took all of Q4 (a & b) and Xiang took Parts 1, 2, 4, and 5.
+2. **Pull latest changes** in both `SMDE-Labs` and `GPSS-simulator` before starting (Xiang said on Dec 20 to `git pull` first).
+3. **Practical 2 — Part 3** (due **January 18, 2027**):
+   - Implement/verify the **event-scheduling queue simulation engine** and compare it against Xiang's GPSS engine (using shared random inputs if possible, multiple replications, averages, and confidence intervals).
+   - Add **theoretical validation** against closed-form **M/M/1** and **M/M/1/K** queueing results.
+   - Write the **Part 3 report section** (comparison results, verification evidence, and discussion).
+4. **Q4 (PCA)** (due **January 3, 2027**): Currently owned by **Tosia**; help review or support only if requested.
 
-A matching reference copy of the 5 specification files was also placed in `resources/Final Project/`.
+## Active Git Repositories
 
-## Key Deadlines
+Both live repositories are mounted as sibling folders in [SMDE.code-workspace](../../SMDE.code-workspace):
 
-- **Final Project Delivery (Practical 2 / GPSS Simulator)**: January 18, 2027 *(per your note)*.
-- **Separate — Statistics Q4 (PCA Report)**: January 3, 2027 *(in `SMDE-Labs`, not part of this folder)*.
+- `resources/SMDE-github-repositories/SMDE-Labs/` (Practical 1: Q1–Q4)
+- `resources/SMDE-github-repositories/GPSS-simulator/` (Practical 2: Final Project)
